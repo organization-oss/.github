@@ -1,8 +1,75 @@
-# organization-oss
+1. [Projects](#projects)
+   - [dashboards](#dashboards)
+   - [games](#games)
+   - [languages](#languages)
+2. [Rules](#rules)
+   - [How it works](#how-it-works)
+   - [Working rhythm](#working-rhythm)
+   - [Agents](#agents)
+   - [Budgets](#budgets)
 
-An open-source collection of projects by a solo developer, built from previous
-experience and study. When I hit an engineering problem, I add the result here —
-generic building blocks, not branded products.
+## Projects
+
+### dashboards
+
+Async data ingestors and static dashboards. Data lives in the repository under
+`data/` and renders as static GitHub Pages; there is no runtime backend.
+
+- [`devops`](https://github.com/organization-oss/devops)
+- [`lottery`](https://github.com/organization-oss/lottery)
+- [`news`](https://github.com/organization-oss/news)
+- [`routine`](https://github.com/organization-oss/routine)
+- [`stocks`](https://github.com/organization-oss/stocks)
+
+### games
+
+Play-and-forget static games: no accounts, no database, no progress storage.
+Game state lives only in the current browser session on GitHub Pages.
+
+- [`2048`](https://github.com/organization-oss/2048)
+- [`checkers`](https://github.com/organization-oss/checkers)
+- [`chess`](https://github.com/organization-oss/chess)
+- [`crosswords`](https://github.com/organization-oss/crosswords)
+- [`go`](https://github.com/organization-oss/go)
+- [`logic-grid`](https://github.com/organization-oss/logic-grid)
+- [`minesweeper`](https://github.com/organization-oss/minesweeper)
+- [`sudoku`](https://github.com/organization-oss/sudoku)
+
+### languages
+
+Reference packages and SDK notes for languages, formats, and infrastructure
+tools. Mostly with little or no direct runtime usage: conventions, small
+examples, and reusable patterns to copy from.
+
+- [`assembly`](https://github.com/organization-oss/assembly)
+- [`c`](https://github.com/organization-oss/c)
+- [`cpp`](https://github.com/organization-oss/cpp)
+- [`csharp`](https://github.com/organization-oss/csharp)
+- [`css`](https://github.com/organization-oss/css)
+- [`csv`](https://github.com/organization-oss/csv)
+- [`docker`](https://github.com/organization-oss/docker)
+- [`golang`](https://github.com/organization-oss/golang)
+- [`graphql`](https://github.com/organization-oss/graphql)
+- [`haskell`](https://github.com/organization-oss/haskell)
+- [`html`](https://github.com/organization-oss/html)
+- [`java`](https://github.com/organization-oss/java)
+- [`json`](https://github.com/organization-oss/json)
+- [`kotlin`](https://github.com/organization-oss/kotlin)
+- [`lua`](https://github.com/organization-oss/lua)
+- [`markdown`](https://github.com/organization-oss/markdown)
+- [`prolog`](https://github.com/organization-oss/prolog)
+- [`protobuf`](https://github.com/organization-oss/protobuf)
+- [`python`](https://github.com/organization-oss/python)
+- [`ruby`](https://github.com/organization-oss/ruby)
+- [`rust`](https://github.com/organization-oss/rust)
+- [`shell`](https://github.com/organization-oss/shell)
+- [`sql`](https://github.com/organization-oss/sql)
+- [`swift`](https://github.com/organization-oss/swift)
+- [`terraform`](https://github.com/organization-oss/terraform)
+- [`typescript`](https://github.com/organization-oss/typescript)
+- [`wat`](https://github.com/organization-oss/wat)
+- [`wit`](https://github.com/organization-oss/wit)
+- [`yaml`](https://github.com/organization-oss/yaml)
 
 ## Rules
 
@@ -47,7 +114,7 @@ Every PR must have:
 ```mermaid
 flowchart TD
     subgraph MANUAL_START["1–2 · Manual"]
-        A["1. Phone AI chat<br/>30–90 min (target 60 min)"] --> B["2. Formal issue on computer<br/>15–45 min (target 30 min)"]
+        A["1. Phone AI chat (60 min)"] --> B["2. Formal issue on computer (30 min)"]
     end
 
     subgraph AUTO["3–4 · Automated"]
@@ -55,17 +122,21 @@ flowchart TD
     end
 
     subgraph MANUAL_END["5–6 · Manual"]
-        E["5. Review and merge (squash)<br/>2–3.5 h (target 3 h)"] --> F["6. Publish and back up release<br/>5–15 min (target 5 min)"]
+        E["5. Review and merge (squash) (3 h)"] --> F["6. Publish and back up release (5 min)"]
     end
 
     B --> C
     D --> E
 ```
 
-Manual time: ~2 h 50 min – 6 h/day (target ~4 h 35 min); most days should finish
-within 5 hours. Automated steps run in the background.
-
 One understood release beats many unreviewed changes.
+
+### Working rhythm
+
+This workspace is managed from a separate Ubuntu boot dedicated to focused work.
+The goal is to allocate time to a daily habit rather than rush a specific task.
+Off days happen for health, life, or occasions; when working, output may come in
+bulk. The longer-term averages leave room for those gaps.
 
 ### Agents
 
@@ -74,6 +145,24 @@ One understood release beats many unreviewed changes.
 - They only cover the automated loop from issue to PR ready for review.
 
 ### Budgets
+
+#### Time budget
+
+| Step | Mode | L | Target | R |
+| :--- | :--- | ---: | ---: | ---: |
+| 1. Phone AI chat | manual | 30 min | 60 min | 90 min |
+| 2. Formal issue on computer | manual | 15 min | 30 min | 45 min |
+| 3–4. Agents work issue → PR ready | automated | background | background | background |
+| 5. Review and merge (squash) | manual | 2 h | 3 h | 3.5 h |
+| 6. Publish and back up release | manual | 5 min | 5 min | 15 min |
+| **Human time total** | | **~2 h 50 min** | **~4 h 35 min** | **6 h** |
+
+#### Expected output
+
+| Output | ~Day | ~Week | ~Month | ~Year |
+| :--- | ---: | ---: | ---: | ---: |
+| Merged PRs | 5 | 30 | 100 | 1,000 |
+| New issues | 5 | 30 | 100 | 1,000 |
 
 #### API spend (illustrative, same daily workload)
 
@@ -85,75 +174,9 @@ One understood release beats many unreviewed changes.
 | Claude Haiku | ~$4 | ~$28 | ~$120 | ~$1,460 |
 | OpenAI mid-tier | ~$5 | ~$35 | ~$150 | ~$1,825 |
 
-DeepSeek Flash budget bands remain **L $0.50 / Target $1.00 / R $1.50 per day**.
-Other rows are order-of-magnitude estimates for the same token mix under current
-list prices; actual cost depends on model, prompt caching, peak/off-peak
-pricing, and retries. GitHub-hosted Actions are free on public repos.
-
 Scheduled window: run scheduled workflows between **09:00–21:00 BRT**. Avoid
 scheduling work outside this window. Prefer scheduled runs over manual triggers —
 most tasks should not need a manual trigger, though manual runs are fine when
 useful. Keep prompt prefixes and repository context stable so most input tokens
 hit the prompt cache. Peak API pricing applies Mon–Fri 03:00–07:00 BRT and
 Sun–Thu 22:00–01:00 BRT.
-
-## dashboards
-
-Async data ingestors and static dashboards. Data lives in the repository under
-`data/` and renders as static GitHub Pages; there is no runtime backend.
-
-- [`devops`](https://github.com/organization-oss/devops)
-- [`lottery`](https://github.com/organization-oss/lottery)
-- [`news`](https://github.com/organization-oss/news)
-- [`routine`](https://github.com/organization-oss/routine)
-- [`stocks`](https://github.com/organization-oss/stocks)
-
-## games
-
-Play-and-forget static games: no accounts, no database, no progress storage.
-Game state lives only in the current browser session on GitHub Pages.
-
-- [`2048`](https://github.com/organization-oss/2048)
-- [`checkers`](https://github.com/organization-oss/checkers)
-- [`chess`](https://github.com/organization-oss/chess)
-- [`crosswords`](https://github.com/organization-oss/crosswords)
-- [`go`](https://github.com/organization-oss/go)
-- [`logic-grid`](https://github.com/organization-oss/logic-grid)
-- [`minesweeper`](https://github.com/organization-oss/minesweeper)
-- [`sudoku`](https://github.com/organization-oss/sudoku)
-
-## languages
-
-Reference packages and SDK notes for languages, formats, and infrastructure
-tools. Mostly with little or no direct runtime usage: conventions, small
-examples, and reusable patterns to copy from.
-
-- [`assembly`](https://github.com/organization-oss/assembly)
-- [`c`](https://github.com/organization-oss/c)
-- [`cpp`](https://github.com/organization-oss/cpp)
-- [`csharp`](https://github.com/organization-oss/csharp)
-- [`css`](https://github.com/organization-oss/css)
-- [`csv`](https://github.com/organization-oss/csv)
-- [`docker`](https://github.com/organization-oss/docker)
-- [`golang`](https://github.com/organization-oss/golang)
-- [`graphql`](https://github.com/organization-oss/graphql)
-- [`haskell`](https://github.com/organization-oss/haskell)
-- [`html`](https://github.com/organization-oss/html)
-- [`java`](https://github.com/organization-oss/java)
-- [`json`](https://github.com/organization-oss/json)
-- [`kotlin`](https://github.com/organization-oss/kotlin)
-- [`lua`](https://github.com/organization-oss/lua)
-- [`markdown`](https://github.com/organization-oss/markdown)
-- [`prolog`](https://github.com/organization-oss/prolog)
-- [`protobuf`](https://github.com/organization-oss/protobuf)
-- [`python`](https://github.com/organization-oss/python)
-- [`ruby`](https://github.com/organization-oss/ruby)
-- [`rust`](https://github.com/organization-oss/rust)
-- [`shell`](https://github.com/organization-oss/shell)
-- [`sql`](https://github.com/organization-oss/sql)
-- [`swift`](https://github.com/organization-oss/swift)
-- [`terraform`](https://github.com/organization-oss/terraform)
-- [`typescript`](https://github.com/organization-oss/typescript)
-- [`wat`](https://github.com/organization-oss/wat)
-- [`wit`](https://github.com/organization-oss/wit)
-- [`yaml`](https://github.com/organization-oss/yaml)
