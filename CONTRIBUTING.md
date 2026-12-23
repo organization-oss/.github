@@ -8,9 +8,16 @@ Small, reviewable changes. One issue, one pull request.
 2. Create a branch from `main`.
 3. Make the smallest change that satisfies the issue.
 4. Open a pull request that references the issue.
-5. Wait for CI. A human reviews and merges.
+5. Wait for CI. The main account (`@gardusi-gustavo`) reviews and merges.
 
-`main` is protected: no direct pushes, no force pushes, squash merges only.
+`main` is protected for every organization-oss repository: pull requests are
+required with at least one approval, no force pushes, squash merges only.
+
+## Agent contributions
+
+Agent work arrives through pull requests opened by the `agent-scheduler` or
+`agent-react` GitHub App. The apps never approve or merge. The main account
+gives the single required approval before squash merge.
 
 ## Limits
 
