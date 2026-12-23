@@ -63,6 +63,8 @@ Local workspace mirrors public repositories under `~/github/<domain>/<repo>`.
 
 Access uses `gh auth login` over HTTPS through the `gh` git credential helper. No SSH keys are required for local work, and no token files live in the repositories.
 
+New games start from [`game-template`](https://github.com/organization-oss/game-template); copy it or use it as a GitHub template repository.
+
 Clone a public repository with HTTPS, for example:
 
 ```bash
