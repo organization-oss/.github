@@ -1,91 +1,159 @@
 # organization-oss
 
-Public workspace for Gustavo Gardusi's open-source projects.
+An open-source collection of projects by a solo developer, built from previous
+experience and study. When I hit an engineering problem, I add the result here —
+generic building blocks, not branded products.
+
+## Rules
+
+Every repo uses the same `main-protection` ruleset: PRs only, squash merge,
+linear history, no force-push or deletion, no bypass. Agents do the bulk of the
+work and open PRs; the main account does the final review and merge. Small tweaks
+can be committed directly on a PR branch when that's faster than asking an agent.
+Never push to `main`, merge, or bypass rules from the terminal.
+
+AI handles the heavy lifting — querying, exploring, and producing code. Human
+review is the final gate before merge: accept a great PR, reset a bad one, and
+step in manually on almost-right PRs where regenerating everything would be
+wasteful. Perfect PRs need little input; bad ones need a restart; almost-right
+ones are where manual care matters most. Less manual work means the process is
+working well. Using only AI is the end goal; until then, keep improving the
+workflow.
+
+Working solo with AI means owning the problem and the judgment; the agent does
+the typing. Keep PRs small (≤4 files, ≤250 lines, ≤5 commits), one issue at a
+time. Review the latest push against the issue and CI, not just the first draft.
+If a PR is almost right, edit the branch manually; if it is badly wrong, rewrite
+the issue and restart. If an agent fails twice, stop and improve the issue,
+`AGENTS.md`, or workflow instead of looping. `AGENTS.md` is the repository
+contract; secrets stay in org Actions secrets, apps only see public org repos,
+and `private` stays personal. Prefer improving the workflow over adding more
+manual steps.
+
+Every issue must have:
+
+1. **Problem and outcome** — what is wrong or missing, and why it matters.
+2. **Scope and acceptance criteria** — what is in/out, and how done is checked.
+3. **Context and evidence** — constraints, links, repro, risks.
+
+Every PR must have:
+
+1. **Linked issue and summary** — what changed and why; small, reviewable diff.
+2. **Verification** — tests/CI evidence and how to reproduce it.
+3. **Risk and rollback** — security/data impact, rollback path, no rule bypass.
+
+### How it works
+
+```mermaid
+flowchart TD
+    subgraph MANUAL_START["1–2 · Manual"]
+        A["1. Phone AI chat<br/>30–90 min (target 60 min)"] --> B["2. Formal issue on computer<br/>15–45 min (target 30 min)"]
+    end
+
+    subgraph AUTO["3–4 · Automated"]
+        C["3. Agents work the issue<br/>background"] --> D["4. PR ready for review"]
+    end
+
+    subgraph MANUAL_END["5–6 · Manual"]
+        E["5. Review and merge (squash)<br/>2–3.5 h (target 3 h)"] --> F["6. Publish and back up release<br/>5–15 min (target 5 min)"]
+    end
+
+    B --> C
+    D --> E
+```
+
+Manual time: ~2 h 50 min – 6 h/day (target ~4 h 35 min); most days should finish
+within 5 hours. Automated steps run in the background.
+
+One understood release beats many unreviewed changes.
+
+### Agents
+
+- `agent-scheduled` — runs on a schedule, roughly once a day.
+- `agent-reactive` — runs on events like comments or PR activity.
+- They only cover the automated loop from issue to PR ready for review.
+
+### Budgets
+
+#### API spend (illustrative, same daily workload)
+
+| Model | ~Day | ~Week | ~Month | ~Year |
+| :--- | ---: | ---: | ---: | ---: |
+| DeepSeek Flash | ~$1 | ~$7 | ~$30 | ~$365 |
+| DeepSeek Pro | ~$2 | ~$14 | ~$60 | ~$730 |
+| Gemini Flash | ~$3 | ~$21 | ~$90 | ~$1,095 |
+| Claude Haiku | ~$4 | ~$28 | ~$120 | ~$1,460 |
+| OpenAI mid-tier | ~$5 | ~$35 | ~$150 | ~$1,825 |
+
+DeepSeek Flash budget bands remain **L $0.50 / Target $1.00 / R $1.50 per day**.
+Other rows are order-of-magnitude estimates for the same token mix under current
+list prices; actual cost depends on model, prompt caching, peak/off-peak
+pricing, and retries. GitHub-hosted Actions are free on public repos.
+
+Scheduled window: run scheduled workflows between **09:00–21:00 BRT**. Avoid
+scheduling work outside this window. Prefer scheduled runs over manual triggers —
+most tasks should not need a manual trigger, though manual runs are fine when
+useful. Keep prompt prefixes and repository context stable so most input tokens
+hit the prompt cache. Peak API pricing applies Mon–Fri 03:00–07:00 BRT and
+Sun–Thu 22:00–01:00 BRT.
 
 ## dashboards
 
-Async data ingestors and static dashboards for many topics: running applications, lottery history, recent news, market movements, and personal routines. Data lives in the repository under `data/` and renders as static GitHub Pages; there is no runtime backend.
+Async data ingestors and static dashboards. Data lives in the repository under
+`data/` and renders as static GitHub Pages; there is no runtime backend.
 
-- [`devops`](https://github.com/organization-oss/devops) — Async operations ingestor and dashboard for health, workflows, PR quotas, and backups.
-- [`lottery`](https://github.com/organization-oss/lottery) — Async lottery ingestor and statistical visualizer.
-- [`news`](https://github.com/organization-oss/news) — Async news ingestor and reader.
-- [`routine`](https://github.com/organization-oss/routine) — Diet, routine, and habit graph dashboard.
-- [`stocks`](https://github.com/organization-oss/stocks) — Async B3 market ingestor and visualizer.
+- [`devops`](https://github.com/organization-oss/devops)
+- [`lottery`](https://github.com/organization-oss/lottery)
+- [`news`](https://github.com/organization-oss/news)
+- [`routine`](https://github.com/organization-oss/routine)
+- [`stocks`](https://github.com/organization-oss/stocks)
 
 ## games
 
-Play-and-forget static games: no accounts, no database, no progress storage. Game state lives only in the current browser session on GitHub Pages.
+Play-and-forget static games: no accounts, no database, no progress storage.
+Game state lives only in the current browser session on GitHub Pages.
 
-- [`2048`](https://github.com/organization-oss/2048) — Play-and-forget 2048 sliding-tile game: full static UI, no accounts, no progress storage.
-- [`checkers`](https://github.com/organization-oss/checkers) — Play-and-forget checkers game: full static UI, no accounts, no progress storage.
-- [`chess`](https://github.com/organization-oss/chess) — Play-and-forget chess game: full static UI, no accounts, no progress storage.
-- [`crosswords`](https://github.com/organization-oss/crosswords) — Play-and-forget crossword app: full static UI, no accounts, no progress storage.
-- [`go`](https://github.com/organization-oss/go) — Play-and-forget Go board game: full static UI, no accounts, no progress storage.
-- [`logic-grid`](https://github.com/organization-oss/logic-grid) — Play-and-forget logic-grid app: full static UI, no accounts, no progress storage.
-- [`minesweeper`](https://github.com/organization-oss/minesweeper) — Play-and-forget Minesweeper game: full static UI, no accounts, no progress storage.
-- [`sudoku`](https://github.com/organization-oss/sudoku) — Play-and-forget Sudoku app: generator, solver, no accounts, no progress storage.
+- [`2048`](https://github.com/organization-oss/2048)
+- [`checkers`](https://github.com/organization-oss/checkers)
+- [`chess`](https://github.com/organization-oss/chess)
+- [`crosswords`](https://github.com/organization-oss/crosswords)
+- [`go`](https://github.com/organization-oss/go)
+- [`logic-grid`](https://github.com/organization-oss/logic-grid)
+- [`minesweeper`](https://github.com/organization-oss/minesweeper)
+- [`sudoku`](https://github.com/organization-oss/sudoku)
 
 ## languages
 
-Reference packages and SDK notes for languages, formats, and infrastructure tools. Mostly references with little or no direct runtime usage: conventions, small examples, and reusable patterns to copy from.
+Reference packages and SDK notes for languages, formats, and infrastructure
+tools. Mostly with little or no direct runtime usage: conventions, small
+examples, and reusable patterns to copy from.
 
-- [`assembly`](https://github.com/organization-oss/assembly) — Reference x86-64 GNU assembly package with a small build-and-run harness.
-- [`c`](https://github.com/organization-oss/c) — Reference C17 package with a Makefile, strict warnings, and tests.
-- [`cpp`](https://github.com/organization-oss/cpp) — Reference C++20 package for algorithms, headers, CMake, and low-latency utilities.
-- [`csharp`](https://github.com/organization-oss/csharp) — Reference C#/.NET package with a library, ASP.NET example, tests, and NuGet notes.
-- [`css`](https://github.com/organization-oss/css) — Reference CSS package with tokens, reset, layout, utilities, and components.
-- [`csv`](https://github.com/organization-oss/csv) — Reference CSV package with RFC 4180 parsing, dialects, encoding, and fixtures.
-- [`docker`](https://github.com/organization-oss/docker) — Reference Docker package with multi-stage build and runtime patterns.
-- [`golang`](https://github.com/organization-oss/golang) — Reference Go package with concurrent patterns, tests, and an HTTP example.
-- [`graphql`](https://github.com/organization-oss/graphql) — Contract registry for GraphQL SDL queries, mutations, and shared types.
-- [`haskell`](https://github.com/organization-oss/haskell) — Reference GHC package with a small library, executable, and assertion tests.
-- [`html`](https://github.com/organization-oss/html) — Reference HTML package with structural partials for dashboards and documents.
-- [`java`](https://github.com/organization-oss/java) — Reference Java/JVM package with Maven XML and Gradle build options.
-- [`json`](https://github.com/organization-oss/json) — Contract registry for JSON Schema, OpenAPI 3.1, and account governance.
-- [`kotlin`](https://github.com/organization-oss/kotlin) — Reference Kotlin/JVM package that reuses Java code and adds JVM interop.
-- [`lua`](https://github.com/organization-oss/lua) — Reference Lua package with dependency-free helpers for embedded automation.
-- [`markdown`](https://github.com/organization-oss/markdown) — Reference Markdown package with templates, standards, and community files.
-- [`prolog`](https://github.com/organization-oss/prolog) — Reference SWI-Prolog package with facts, rules, and PLUnit tests.
-- [`protobuf`](https://github.com/organization-oss/protobuf) — Contract registry for Protobuf envelopes, events, and gRPC services.
-- [`python`](https://github.com/organization-oss/python) — Reference Python package with ETL pipelines, utilities, and tests.
-- [`ruby`](https://github.com/organization-oss/ruby) — Reference Ruby package with a gem, CLI example, and Minitest.
-- [`rust`](https://github.com/organization-oss/rust) — Reference Rust package with a crate, CLI example, and tests.
-- [`shell`](https://github.com/organization-oss/shell) — Reference shell package with portable automation, hooks, and agent tooling.
-- [`sql`](https://github.com/organization-oss/sql) — Contract registry for relational DDL, migrations, and query patterns.
-- [`swift`](https://github.com/organization-oss/swift) — Reference Swift package with library and Apple runtime examples.
-- [`terraform`](https://github.com/organization-oss/terraform) — Reference Terraform package with modules, HCL, and Kubernetes examples.
-- [`typescript`](https://github.com/organization-oss/typescript) — Reference TypeScript package with npm utilities and DOM helpers.
-- [`wat`](https://github.com/organization-oss/wat) — Reference WebAssembly Text package with source and a runtime harness.
-- [`wit`](https://github.com/organization-oss/wit) — Contract registry for WebAssembly Component Model interfaces and worlds.
-- [`yaml`](https://github.com/organization-oss/yaml) — Reference YAML package with reusable Actions workflows, callers, and sync tooling.
-
-## How to use it
-
-Local workspace mirrors public repositories under `~/github/<domain>/<repo>`.
-
-Access uses `gh auth login` over HTTPS through the `gh` git credential helper. No SSH keys are required for local work, and no token files live in the repositories.
-
-New games start from [`game-template`](https://github.com/organization-oss/game-template); copy it or use it as a GitHub template repository.
-
-Clone a public repository with HTTPS, for example:
-
-```bash
-git clone https://github.com/organization-oss/routine.git ~/github/dashboards/routine
-```
-
-Contributions land through pull requests opened by the `agent-scheduled` or `agent-reactive` GitHub App. The main account (`@gardusi-gustavo`) gives the single required approval; the apps never approve or merge. Repositories use squash merges and linear history.
-
-The `private` repository stays on `@gardusi-gustavo`, is never cloned locally unless explicitly needed, and is outside the organization's app and secret boundaries.
-
-## Budgets
-
-Budgets are bands, not targets:
-
-| Resource per day | Floor | Roof | Target |
-| :--- | ---: | ---: | ---: |
-| AI spend | $0.50 | $1.50 | $1.00 |
-| Review | 60 min | 180 min | 120 min |
-| Chat and thinking | 30 min | 90 min | 45 min |
-| Inbox triage | 15 min | 45 min | 30 min |
-| Merged PRs | 5 | 15 | 10 |
-| New issues | 5 | 15 | 10 |
+- [`assembly`](https://github.com/organization-oss/assembly)
+- [`c`](https://github.com/organization-oss/c)
+- [`cpp`](https://github.com/organization-oss/cpp)
+- [`csharp`](https://github.com/organization-oss/csharp)
+- [`css`](https://github.com/organization-oss/css)
+- [`csv`](https://github.com/organization-oss/csv)
+- [`docker`](https://github.com/organization-oss/docker)
+- [`golang`](https://github.com/organization-oss/golang)
+- [`graphql`](https://github.com/organization-oss/graphql)
+- [`haskell`](https://github.com/organization-oss/haskell)
+- [`html`](https://github.com/organization-oss/html)
+- [`java`](https://github.com/organization-oss/java)
+- [`json`](https://github.com/organization-oss/json)
+- [`kotlin`](https://github.com/organization-oss/kotlin)
+- [`lua`](https://github.com/organization-oss/lua)
+- [`markdown`](https://github.com/organization-oss/markdown)
+- [`prolog`](https://github.com/organization-oss/prolog)
+- [`protobuf`](https://github.com/organization-oss/protobuf)
+- [`python`](https://github.com/organization-oss/python)
+- [`ruby`](https://github.com/organization-oss/ruby)
+- [`rust`](https://github.com/organization-oss/rust)
+- [`shell`](https://github.com/organization-oss/shell)
+- [`sql`](https://github.com/organization-oss/sql)
+- [`swift`](https://github.com/organization-oss/swift)
+- [`terraform`](https://github.com/organization-oss/terraform)
+- [`typescript`](https://github.com/organization-oss/typescript)
+- [`wat`](https://github.com/organization-oss/wat)
+- [`wit`](https://github.com/organization-oss/wit)
+- [`yaml`](https://github.com/organization-oss/yaml)
