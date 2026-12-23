@@ -15,8 +15,8 @@ required with at least one approval, no force pushes, squash merges only.
 
 ## Agent contributions
 
-Agent work arrives through pull requests opened by the `agent-scheduler` or
-`agent-react` GitHub App. The apps never approve or merge. The main account
+Agent work arrives through pull requests opened by the `agent-scheduled` or
+`agent-reactive` GitHub App. The apps never approve or merge. The main account
 gives the single required approval before squash merge.
 
 ## Limits

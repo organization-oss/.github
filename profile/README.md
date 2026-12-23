@@ -73,7 +73,7 @@ Clone a public repository with HTTPS, for example:
 git clone https://github.com/organization-oss/routine.git ~/github/dashboards/routine
 ```
 
-Contributions land through pull requests opened by the `agent-scheduler` or `agent-react` GitHub App. The main account (`@gardusi-gustavo`) gives the single required approval; the apps never approve or merge. Repositories use squash merges and linear history.
+Contributions land through pull requests opened by the `agent-scheduled` or `agent-reactive` GitHub App. The main account (`@gardusi-gustavo`) gives the single required approval; the apps never approve or merge. Repositories use squash merges and linear history.
 
 The `private` repository stays on `@gardusi-gustavo`, is never cloned locally unless explicitly needed, and is outside the organization's app and secret boundaries.
 
