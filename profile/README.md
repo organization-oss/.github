@@ -7,12 +7,18 @@ generic building blocks, not branded products.
 ## Rules
 
 Every repo uses the same `main-protection` ruleset: PRs only, squash merge,
-linear history, no force-push or deletion, no bypass. Agents open PRs; the main
-account reviews and merges. Never push, merge, or bypass from the terminal.
+linear history, no force-push or deletion, no bypass. Agents do the bulk of the
+work and open PRs; the main account does the final review and merge. Small tweaks
+can be committed directly on a PR branch when that's faster than asking an agent.
+Never push to `main`, merge, or bypass rules from the terminal.
 
-Quality over speed: think before building, understand what changes, and review
-carefully. AI writes code faster, but human interpretation is the point. Better
-one understood release than many unreviewed changes.
+AI handles the heavy lifting — querying, exploring, and producing code. Human
+review is the final gate before merge: accept a great PR, reset a bad one, and
+step in manually on almost-right PRs where regenerating everything would be
+wasteful. Perfect PRs need little input; bad ones need a restart; almost-right
+ones are where manual care matters most. Less manual work means the process is
+working well. Using only AI is the end goal; until then, keep improving the
+workflow.
 
 Every issue must have:
 
@@ -85,12 +91,12 @@ Assumes `deepseek-flash` token pricing with a mix of off-peak/peak and
 prompt-cache hits; roughly $0.10 per merged PR at target (10/day), before
 retries. GitHub-hosted Actions are free on public repos.
 
-Off-peak window: run `agent-scheduled` and manual agent triggers between
-**09:00–21:00 BRT** (12 h). Outside this window, avoid agent runs — keep to chat
-and wait for the next day. DeepSeek peak pricing is Mon–Fri 03:00–07:00 BRT and
-Sun–Thu 22:00–01:00 BRT. Keep prompt prefixes and repository context stable so
-most input tokens hit the prompt cache (cache-hit input is roughly 50× cheaper
-than cache-miss input).
+Scheduled window: run scheduled workflows between **09:00–21:00 BRT**. Avoid
+scheduling work outside this window. Prefer scheduled runs over manual triggers —
+most tasks should not need a manual trigger, though manual runs are fine when
+useful. Keep prompt prefixes and repository context stable so most input tokens
+hit the prompt cache. Peak API pricing applies Mon–Fri 03:00–07:00 BRT and
+Sun–Thu 22:00–01:00 BRT.
 
 ## dashboards
 
