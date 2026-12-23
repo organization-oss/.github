@@ -20,6 +20,16 @@ ones are where manual care matters most. Less manual work means the process is
 working well. Using only AI is the end goal; until then, keep improving the
 workflow.
 
+Working solo with AI means owning the problem and the judgment; the agent does
+the typing. Keep PRs small (≤4 files, ≤250 lines, ≤5 commits), one issue at a
+time. Review the latest push against the issue and CI, not just the first draft.
+If a PR is almost right, edit the branch manually; if it is badly wrong, rewrite
+the issue and restart. If an agent fails twice, stop and improve the issue,
+`AGENTS.md`, or workflow instead of looping. `AGENTS.md` is the repository
+contract; secrets stay in org Actions secrets, apps only see public org repos,
+and `private` stays personal. Prefer improving the workflow over adding more
+manual steps.
+
 Every issue must have:
 
 1. **Problem and outcome** — what is wrong or missing, and why it matters.
@@ -37,20 +47,23 @@ Every PR must have:
 ```mermaid
 flowchart TD
     subgraph MANUAL_START["1–2 · Manual"]
-        A["1. Phone AI chat"] --> B["2. Formal issue on computer"]
+        A["1. Phone AI chat<br/>30–90 min (target 60 min)"] --> B["2. Formal issue on computer<br/>15–45 min (target 30 min)"]
     end
 
     subgraph AUTO["3–4 · Automated"]
-        C["3. Agents work the issue"] --> D["4. PR ready for review"]
+        C["3. Agents work the issue<br/>background"] --> D["4. PR ready for review"]
     end
 
     subgraph MANUAL_END["5–6 · Manual"]
-        E["5. Review and merge (squash)"] --> F["6. Publish and back up release"]
+        E["5. Review and merge (squash)<br/>2–3.5 h (target 3 h)"] --> F["6. Publish and back up release<br/>5–15 min (target 5 min)"]
     end
 
     B --> C
     D --> E
 ```
+
+Manual time: ~2 h 50 min – 6 h/day (target ~4 h 35 min); most days should finish
+within 5 hours. Automated steps run in the background.
 
 One understood release beats many unreviewed changes.
 
@@ -62,34 +75,20 @@ One understood release beats many unreviewed changes.
 
 ### Budgets
 
-`L` = floor, `?` = target, `R` = roof. Aim to stay inside `L–R` around `?`;
-some days land a little above or below the target.
+#### API spend (illustrative, same daily workload)
 
-#### Daily workflow
+| Model | ~Day | ~Week | ~Month | ~Year |
+| :--- | ---: | ---: | ---: | ---: |
+| DeepSeek Flash | ~$1 | ~$7 | ~$30 | ~$365 |
+| DeepSeek Pro | ~$2 | ~$14 | ~$60 | ~$730 |
+| Gemini Flash | ~$3 | ~$21 | ~$90 | ~$1,095 |
+| Claude Haiku | ~$4 | ~$28 | ~$120 | ~$1,460 |
+| OpenAI mid-tier | ~$5 | ~$35 | ~$150 | ~$1,825 |
 
-| Task | Mode | L | ? | R |
-| :--- | :--- | ---: | ---: | ---: |
-| Chat & thinking (step 1) | manual, phone | 30 min | 45 min | 90 min |
-| Issue triage & writing (step 2) | manual, computer | 15 min | 30 min | 45 min |
-| Agent loop (steps 3–4) | automated | background | background | background |
-| Review & merge (step 5) | manual, computer | 70 min | 140 min | 210 min |
-| Release & backup (step 6) | manual, computer | 10 min | 20 min | 30 min |
-| **Human time total** | | **125 min** | **235 min** | **375 min** |
-| Merged PRs | daily | 5 | 10 | 15 |
-| New issues | daily | 5 | 10 | 15 |
-
-#### DeepSeek API spend
-
-| Window | L | ? | R |
-| :--- | ---: | ---: | ---: |
-| Per day | $0.50 | $1.00 | $1.50 |
-| Per week | $3.50 | $7.00 | $10.50 |
-| Per month (30 days) | $15.00 | $30.00 | $45.00 |
-| Per year (365 days) | $182.50 | $365.00 | $547.50 |
-
-Assumes `deepseek-flash` token pricing with a mix of off-peak/peak and
-prompt-cache hits; roughly $0.10 per merged PR at target (10/day), before
-retries. GitHub-hosted Actions are free on public repos.
+DeepSeek Flash budget bands remain **L $0.50 / Target $1.00 / R $1.50 per day**.
+Other rows are order-of-magnitude estimates for the same token mix under current
+list prices; actual cost depends on model, prompt caching, peak/off-peak
+pricing, and retries. GitHub-hosted Actions are free on public repos.
 
 Scheduled window: run scheduled workflows between **09:00–21:00 BRT**. Avoid
 scheduling work outside this window. Prefer scheduled runs over manual triggers —
