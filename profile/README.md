@@ -127,7 +127,8 @@ Shared building blocks, references, and runtime helpers.
 | # | Repository | Description |
 | ---: | :--- | :--- |
 | 1 | [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
-| 2 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
+| 2 | [`dashboards-data`](https://github.com/organization-oss/dashboards-data) | Central Git-backed snapshot store and validation CLI for dashboards. |
+| 3 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
 
 ### documentation
 
