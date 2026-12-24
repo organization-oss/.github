@@ -7,6 +7,7 @@ pages, and shared references translated into modern tooling.
     - [arcade](#arcade)
     - [bot](#bot)
     - [puzzle](#puzzle)
+- [browser](#browser)
 - [tools](#tools)
   - [compiled](#compiled)
   - [contracts](#contracts)
@@ -14,7 +15,6 @@ pages, and shared references translated into modern tooling.
   - [documentation](#documentation)
   - [infrastructure](#infrastructure)
   - [interpreted](#interpreted)
-  - [scripts](#scripts)
   - [ui](#ui)
 
 ## pages
@@ -25,6 +25,9 @@ User-facing static GitHub Pages.
 
 Static dashboards for operations, personal lists, lottery history, recent news,
 daily routines, and market data.
+
+Shared data store and validation CLI:
+[`dashboards-database`](https://github.com/organization-oss/dashboards-database).
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
@@ -93,6 +96,14 @@ them in the shortest time.
 | 12 | [`toggle-grid`](https://github.com/organization-oss/toggle-grid) | 0/1 toggle-grid puzzle with solver. |
 | 13 | [`word-search`](https://github.com/organization-oss/word-search) | Static word-list grid generator and search UI. |
 
+## browser
+
+| # | Repository | Description |
+| ---: | :--- | :--- |
+| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
+| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
+| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
+
 ## tools
 
 Shared building blocks, references, and runtime helpers.
@@ -127,8 +138,7 @@ Shared building blocks, references, and runtime helpers.
 | # | Repository | Description |
 | ---: | :--- | :--- |
 | 1 | [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
-| 2 | [`dashboards-data`](https://github.com/organization-oss/dashboards-data) | Central Git-backed snapshot store and validation CLI for dashboards. |
-| 3 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
+| 2 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
 
 ### documentation
 
@@ -155,14 +165,6 @@ Shared building blocks, references, and runtime helpers.
 | 4 | [`python`](https://github.com/organization-oss/python) | Reusable ETL helpers and retry utilities. |
 | 5 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library, CLI example, and Minitest tests. |
 | 6 | [`typescript`](https://github.com/organization-oss/typescript) | npm utilities, DOM/text helpers, and a React example. |
-
-### scripts
-
-| # | Repository | Description |
-| ---: | :--- | :--- |
-| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
-| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
-| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
 
 ### ui
 
