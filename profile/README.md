@@ -45,9 +45,8 @@ Shared backend for saves, ratings, and leaderboards:
 
 #### arcade
 
-Timed score runs: keep going while moves remain and beat the clock.
-
-**Goal:** highest score within the time limit.
+Timed score chases: keep going while moves remain and beat your highest score
+before the clock runs out.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
@@ -61,9 +60,8 @@ Timed score runs: keep going while moves remain and beat the clock.
 
 #### bot
 
-Turn-based games against an optional local bot.
-
-**Goal:** rating updates after each match.
+Turn-based matches against an optional local bot that update your rating after
+each game.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
@@ -76,10 +74,8 @@ Turn-based games against an optional local bot.
 
 #### puzzle
 
-Practice puzzles at a predefined difficulty near your rating, like a daily gym
-session.
-
-**Goal:** shortest time to solve.
+Practice puzzles at a difficulty near your rating like a daily gym session — solve
+them in the shortest time.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
