@@ -1,12 +1,31 @@
 A public notebook of what I've learned and actually use: small tools, patterns,
-apps, and shared references translated into modern tooling. **65 repositories** —
-32 apps and 33 tools. This count is updated when the portfolio changes.
+pages, and shared references translated into modern tooling. **65 repositories** —
+32 pages and 33 tools. This count is updated when the portfolio changes.
 
-## apps (32)
+1. [pages](#pages)
+   1. [dashboards](#dashboards)
+   2. [games](#games)
+      1. [arcade](#arcade)
+      2. [bot](#bot)
+      3. [puzzle](#puzzle)
+2. [tools](#tools)
+   1. [compiled](#compiled)
+   2. [contracts](#contracts)
+   3. [data](#data)
+   4. [documentation](#documentation)
+   5. [infrastructure](#infrastructure)
+   6. [interpreted](#interpreted)
+   7. [scripts](#scripts)
+   8. [ui](#ui)
 
-User-facing static apps.
+## pages
 
-### dashboards (6)
+**32 pages** — user-facing static GitHub Pages: 6 dashboards and 26 games.
+
+### dashboards
+
+**6 dashboards** — static dashboards for operations, personal lists, lottery
+history, recent news, daily routines, and market data.
 
 | Repository | Description |
 | :--- | :--- |
@@ -17,30 +36,17 @@ User-facing static apps.
 | [`routine`](https://github.com/organization-oss/routine) | Routines, plans, and habit tracking. |
 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
 
-### games (26)
+### games
 
-Play-and-forget static browser games with no accounts, database, or progress
-storage. Original grid/text/vector visuals only — no copied art, logos, sounds,
-or branded names.
+**26 games** — play-and-forget static browser games across arcade (7), bot (6),
+and puzzle (13). Original grid/text/vector visuals only — no copied art, logos,
+sounds, or branded names.
 
-#### bot (6)
+#### arcade
 
-Ranked matches: turn-based games against an optional local bot, with rating
-updates after each match.
+**7 timed score runs** — keep going while moves remain and beat the clock.
 
-| Repository | Description |
-| :--- | :--- |
-| [`checkers`](https://github.com/organization-oss/checkers) | Captures and kings. |
-| [`chess`](https://github.com/organization-oss/chess) | Legal moves, checkmate, and FEN/PGN. |
-| [`four-in-a-row`](https://github.com/organization-oss/four-in-a-row) | 7×6 grid with alpha-beta/search baseline. |
-| [`go`](https://github.com/organization-oss/go) | Captures, ko, scoring, and SGF. |
-| [`reversi`](https://github.com/organization-oss/reversi) | Flanking captures and mobility/corner heuristic. |
-| [`tic-tac-toe`](https://github.com/organization-oss/tic-tac-toe) | Minimax reference for the shared bot worker contract. |
-
-#### arcade (7)
-
-Endless runs with no fixed finish line: keep going until there are no moves
-left and chase the highest score.
+**Goal:** highest score within the time limit.
 
 | Repository | Description |
 | :--- | :--- |
@@ -52,10 +58,27 @@ left and chase the highest score.
 | [`space-rocks`](https://github.com/organization-oss/space-rocks) | Vector drift shooter with wrapping screen. |
 | [`tile-merge`](https://github.com/organization-oss/tile-merge) | Sliding-tile merge game; the run ends when the board fills. |
 
-#### puzzle (13)
+#### bot
 
-Practice mode: puzzles at a predefined difficulty near your rating — a daily
-gym session where the aim is the shortest solve time.
+**6 turn-based games** — play against an optional local bot.
+
+**Goal:** rating updates after each match.
+
+| Repository | Description |
+| :--- | :--- |
+| [`checkers`](https://github.com/organization-oss/checkers) | Captures and kings. |
+| [`chess`](https://github.com/organization-oss/chess) | Legal moves, checkmate, and FEN/PGN. |
+| [`four-in-a-row`](https://github.com/organization-oss/four-in-a-row) | 7×6 grid with alpha-beta/search baseline. |
+| [`go`](https://github.com/organization-oss/go) | Captures, ko, scoring, and SGF. |
+| [`reversi`](https://github.com/organization-oss/reversi) | Flanking captures and mobility/corner heuristic. |
+| [`tic-tac-toe`](https://github.com/organization-oss/tic-tac-toe) | Minimax reference for the shared bot worker contract. |
+
+#### puzzle
+
+**13 puzzles** — practice at a predefined difficulty near your rating, like a
+daily gym session.
+
+**Goal:** shortest time to solve.
 
 | Repository | Description |
 | :--- | :--- |
@@ -73,73 +96,12 @@ gym session where the aim is the shortest solve time.
 | [`toggle-grid`](https://github.com/organization-oss/toggle-grid) | 0/1 toggle-grid puzzle with solver. |
 | [`word-search`](https://github.com/organization-oss/word-search) | Static word-list grid generator and search UI. |
 
-## tools (33)
+## tools
 
-Shared building blocks, references, and runtime helpers.
+**33 shared tools** — compiled (11), contracts (4), data (2), documentation (1),
+infrastructure (4), interpreted (6), scripts (3), ui (2).
 
-### scripts (3)
-
-Small browser tools: one-click bookmarklets, persistent userscripts, and browser
-extensions for background state or storage. Shared browser and chat helpers live
-in [`interpreted/javascript`](https://github.com/organization-oss/javascript).
-
-| Repository | Description |
-| :--- | :--- |
-| [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
-| [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
-| [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
-
-### infrastructure (4)
-
-Shared workflow, container, shell, and infrastructure references.
-
-| Repository | Description |
-| :--- | :--- |
-| [`docker`](https://github.com/organization-oss/docker) | Dockerfiles, CI images, runtime installers, and build helpers. |
-| [`shell`](https://github.com/organization-oss/shell) | Cross-repository automation, git hooks, and the `sb` runner. |
-| [`terraform`](https://github.com/organization-oss/terraform) | HCL modules and examples for AWS, GCP, and Cloudflare. |
-| [`yaml`](https://github.com/organization-oss/yaml) | GitHub Actions workflows, callers, rulesets, and sync tooling. |
-
-### ui (2)
-
-Structured front-end markup and styling references.
-
-| Repository | Description |
-| :--- | :--- |
-| [`css`](https://github.com/organization-oss/css) | Design tokens, reset, layout, utilities, and components. |
-| [`html`](https://github.com/organization-oss/html) | Structural partials for static dashboards and documents. |
-
-### data (2)
-
-Tabular and relational data references.
-
-| Repository | Description |
-| :--- | :--- |
-| [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
-| [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
-
-### contracts (4)
-
-Schema and interface contract registries.
-
-| Repository | Description |
-| :--- | :--- |
-| [`graphql`](https://github.com/organization-oss/graphql) | GraphQL SDL contracts for pagination, datasets, and ingestion. |
-| [`json`](https://github.com/organization-oss/json) | JSON Schema contracts and governance manifests. |
-| [`protobuf`](https://github.com/organization-oss/protobuf) | Protobuf/gRPC contracts for envelopes, events, and services. |
-| [`wit`](https://github.com/organization-oss/wit) | WebAssembly Component Model calculator interfaces. |
-
-### documentation (1)
-
-Documentation formats and templates.
-
-| Repository | Description |
-| :--- | :--- |
-| [`markdown`](https://github.com/organization-oss/markdown) | Markdown templates, standards, and Mermaid diagrams. |
-
-### compiled (11)
-
-Compiled and bytecode language references.
+### compiled
 
 | Repository | Description |
 | :--- | :--- |
@@ -155,9 +117,38 @@ Compiled and bytecode language references.
 | [`swift`](https://github.com/organization-oss/swift) | Cross-platform SwiftPM library with XCTest coverage. |
 | [`wat`](https://github.com/organization-oss/wat) | Hand-written WebAssembly Text calculator and runtime harness. |
 
-### interpreted (6)
+### contracts
 
-Interpreted and scripting language references.
+| Repository | Description |
+| :--- | :--- |
+| [`graphql`](https://github.com/organization-oss/graphql) | GraphQL SDL contracts for pagination, datasets, and ingestion. |
+| [`json`](https://github.com/organization-oss/json) | JSON Schema contracts and governance manifests. |
+| [`protobuf`](https://github.com/organization-oss/protobuf) | Protobuf/gRPC contracts for envelopes, events, and services. |
+| [`wit`](https://github.com/organization-oss/wit) | WebAssembly Component Model calculator interfaces. |
+
+### data
+
+| Repository | Description |
+| :--- | :--- |
+| [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
+| [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
+
+### documentation
+
+| Repository | Description |
+| :--- | :--- |
+| [`markdown`](https://github.com/organization-oss/markdown) | Markdown templates, standards, and Mermaid diagrams. |
+
+### infrastructure
+
+| Repository | Description |
+| :--- | :--- |
+| [`docker`](https://github.com/organization-oss/docker) | Dockerfiles, CI images, runtime installers, and build helpers. |
+| [`shell`](https://github.com/organization-oss/shell) | Cross-repository automation, git hooks, and the `sb` runner. |
+| [`terraform`](https://github.com/organization-oss/terraform) | HCL modules and examples for AWS, GCP, and Cloudflare. |
+| [`yaml`](https://github.com/organization-oss/yaml) | GitHub Actions workflows, callers, rulesets, and sync tooling. |
+
+### interpreted
 
 | Repository | Description |
 | :--- | :--- |
@@ -167,3 +158,18 @@ Interpreted and scripting language references.
 | [`python`](https://github.com/organization-oss/python) | Reusable ETL helpers and retry utilities. |
 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library, CLI example, and Minitest tests. |
 | [`typescript`](https://github.com/organization-oss/typescript) | npm utilities, DOM/text helpers, and a React example. |
+
+### scripts
+
+| Repository | Description |
+| :--- | :--- |
+| [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
+| [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
+| [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
+
+### ui
+
+| Repository | Description |
+| :--- | :--- |
+| [`css`](https://github.com/organization-oss/css) | Design tokens, reset, layout, utilities, and components. |
+| [`html`](https://github.com/organization-oss/html) | Structural partials for static dashboards and documents. |
