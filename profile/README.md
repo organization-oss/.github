@@ -1,8 +1,3 @@
-A public notebook of what I've learned and actually use: small tools, patterns,
-dashboards, and games translated into modern tooling. **49 repositories** — 7
-dashboards, 9 games, 3 scripts, 30 language/format references. This count is
-updated when the portfolio changes.
-
 ## dashboards (7)
 
 Static dashboards for operations, personal lists and achievements, lottery
