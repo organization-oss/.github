@@ -1,4 +1,4 @@
-## dashboards (7)
+## dashboards
 
 Static dashboards for operations, personal lists and achievements, lottery
 history, recent news, daily routines, and market data. New dashboards start from
@@ -11,7 +11,7 @@ history, recent news, daily routines, and market data. New dashboards start from
 5. [`routine`](https://github.com/organization-oss/routine) — routines, plans, and habit tracking.
 6. [`stocks`](https://github.com/organization-oss/stocks) — B3 market movements and visualizers.
 
-## games (9)
+## games
 
 Play-and-forget static browser games with no accounts, database, or progress
 storage. New games start from
@@ -26,7 +26,7 @@ storage. New games start from
 7. [`minesweeper`](https://github.com/organization-oss/minesweeper) — first-click-safe Minesweeper with flags and difficulty.
 8. [`sudoku`](https://github.com/organization-oss/sudoku) — Sudoku generator, solver, and UI.
 
-## scripts (3)
+## scripts
 
 Small browser tools: one-click bookmarklets, persistent userscripts, and browser
 extensions for background state or storage. Shared browser and chat helpers live
@@ -36,7 +36,7 @@ in [`languages/javascript`](https://github.com/organization-oss/javascript).
 2. [`extensions`](https://github.com/organization-oss/extensions) — minimal MV3 browser extensions for background state and storage.
 3. [`userscripts`](https://github.com/organization-oss/userscripts) — Tampermonkey/Violentmonkey page tweaks and chat export buttons.
 
-## languages (30)
+## languages
 
 Documented references for languages, formats, and infrastructure tools I
 actually use: small patterns, examples, and conventions, not exhaustive SDKs.
