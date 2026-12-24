@@ -1,13 +1,15 @@
 A public notebook of what I've learned and actually use: small tools, patterns,
-pages, and shared references translated into modern tooling. **65 repositories** —
-32 pages and 33 tools. This count is updated when the portfolio changes.
+pages, and shared references translated into modern tooling. **66 repositories** —
+32 pages, 33 tools, and 1 shared games API. This count is updated when the
+portfolio changes.
 
 1. [pages](#pages)
    1. [dashboards](#dashboards)
    2. [games](#games)
-      1. [arcade](#arcade)
-      2. [bot](#bot)
-      3. [puzzle](#puzzle)
+      1. [games-api](#games-api)
+      2. [arcade](#arcade)
+      3. [bot](#bot)
+      4. [puzzle](#puzzle)
 2. [tools](#tools)
    1. [compiled](#compiled)
    2. [contracts](#contracts)
@@ -41,6 +43,12 @@ history, recent news, daily routines, and market data.
 **26 games** — play-and-forget static browser games across arcade (7), bot (6),
 and puzzle (13). Original grid/text/vector visuals only — no copied art, logos,
 sounds, or branded names.
+
+#### games-api
+
+| Repository | Description |
+| :--- | :--- |
+| [`games-api`](https://github.com/organization-oss/games-api) | Shared saves, ratings, and leaderboard API for the games. |
 
 #### arcade
 
