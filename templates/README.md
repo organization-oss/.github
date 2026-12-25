@@ -6,27 +6,30 @@ short local pointers plus their own rules instead of copying these files.
 
 ## Inheritance
 
-```text
-templates/base/                    every repository
-├── AGENTS.md
-└── docs/issues/
-    ├── README.md                  issue lifecycle
-    └── template.md                Markdown issue template
-
-templates/pages/dashboards/        base + dashboard rules
-templates/pages/games/             base + game rules
-templates/browser/                 base + browser rules
-templates/languages/               base + package rules
-```
+- [`base/`](https://github.com/organization-oss/.github/tree/main/templates/base)
+  - [`docs/issues/`](https://github.com/organization-oss/.github/tree/main/templates/base/docs/issues)
+- [`pages/`](https://github.com/organization-oss/.github/tree/main/templates/pages)
+  - [`dashboards/`](https://github.com/organization-oss/.github/tree/main/templates/pages/dashboards)
+  - [`games/`](https://github.com/organization-oss/.github/tree/main/templates/pages/games)
+- [`browser/`](https://github.com/organization-oss/.github/tree/main/templates/browser)
+- [`languages/`](https://github.com/organization-oss/.github/tree/main/templates/languages)
+  - [`compiled/`](https://github.com/organization-oss/.github/tree/main/templates/languages/compiled)
+  - [`contracts/`](https://github.com/organization-oss/.github/tree/main/templates/languages/contracts)
+  - [`data/`](https://github.com/organization-oss/.github/tree/main/templates/languages/data)
+  - [`documentation/`](https://github.com/organization-oss/.github/tree/main/templates/languages/documentation)
+  - [`infrastructure/`](https://github.com/organization-oss/.github/tree/main/templates/languages/infrastructure)
+  - [`interpreted/`](https://github.com/organization-oss/.github/tree/main/templates/languages/interpreted)
+  - [`ui/`](https://github.com/organization-oss/.github/tree/main/templates/languages/ui)
 
 A repository combines:
 
 1. `templates/base/AGENTS.md`
-2. one subtree overlay, such as `templates/pages/games/AGENTS.md`
+2. one template overlay, such as `templates/pages/games/AGENTS.md`
 3. local rules in the repository's own `AGENTS.md`
 
-Add another overlay only when a subtree has rules that genuinely differ from
-its parent.
+Language-category folders hold category-specific overlays; the shared language
+contract is `templates/languages/AGENTS.md`. Add another overlay only when a
+subtree has rules that genuinely differ from its parent.
 
 ## Repository pointer
 
