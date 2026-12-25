@@ -6,6 +6,7 @@ Store all ideas and issue backups for this repository here as Markdown files:
 Shared rules:
 - [Local issue rules](../../templates/base/docs/issues/README.md)
 - [Issue workflow](../../templates/base/docs/issues/workflow.md)
+- [Project board](../../templates/base/docs/issues/project-board.md)
 - [Issue template](../../templates/base/docs/issues/template.md)
 
 ## Ordering and titles
@@ -19,9 +20,9 @@ Shared rules:
 - The current queue runs from `1.99` through `1.84`, with `1.90` reserved.
 - The Markdown H1 is the short imperative title. The GitHub issue title is
   `[<rank>] <Title>`.
-- Backlog order is numeric rank descending. The Project `Todo` lane keeps the
-  highest-ranked actionable items first.
-- `parent` issues are tracking-only and do not consume Todo slots.
+- Backlog order is numeric rank descending. The Project `to do` lane keeps the
+  highest-ranked actionable items first and is uncapped.
+- `parent` issues are tracking-only and are skipped by the automated pump.
 
 ## Tags and labels
 
@@ -29,7 +30,7 @@ Put a `Tags:` line under the title using the active controlled set:
 
 ```text
 policy, schema, templates, workflow, lint, pilot, rollout,
-cleanup, migration, config, ci, parent, bug, blocked
+cleanup, migration, config, ci, parent, bug
 ```
 
 Mirror the tags as GitHub labels on the published issue. Create any missing
@@ -37,16 +38,14 @@ labels in this repository before publishing.
 
 - `parent` marks tracking issues.
 - `bug` is for regressions in the policy or workflow.
-- `blocked` is only for an issue that is waiting on something else.
-- Do not add labels for board state (`in-progress`, `todo`) or priority; the
-  rank in the filename is the ordering.
+- Do not add labels for board state (`in-progress`, `todo`, `blocked`); board
+  state lives in Project lanes. The rank in the filename is the ordering.
 
-Legacy GitHub defaults still present in this repository but not used by this
-workflow:
+Unused or legacy labels still present in this repository:
 
 ```text
-accessibility, documentation, duplicate, enhancement, good first issue,
-help wanted, invalid, question, wontfix
+accessibility, blocked, documentation, duplicate, enhancement,
+good first issue, help wanted, invalid, question, wontfix
 ```
 
 ## Lifecycle
@@ -68,15 +67,17 @@ management are automated as described in the
 No GitHub Project exists for this repository yet. It can be created once the
 token has `project` scope.
 
-- `docs/issues/*.md` is the unbounded backlog; only active-sprint items go on
-  the Project.
+- `docs/issues/*.md` is the unbounded backlog; only active items go on the
+  Project.
 - Lanes run left to right:
-  `Done/Merged` → `In Review` → `In Progress` → `Todo`.
-- `Todo` is WIP-limited to `N` items; the default is `N = 5`.
-- The automated pump fills free Todo slots with the highest-ranked unpublished
-  `.md` files; `parent` issues are skipped and do not count toward `N`.
-- `blocked` is a label, not a lane.
-- There is no `Backlog` lane.
+  `🔵 blocked` → `🔴 review` → `🟢 doing` → `🟣 to do` → `🌸 waiting`.
+- `🔴 review` has WIP 3; `🟢 doing` has WIP 1.
+- `🟣 to do` is uncapped; the pump promotes the highest-ranked unpublished
+  `.md` files. `parent` issues are skipped.
+- `🔵 blocked` is a consequence of a `🌸 waiting` root condition; link it.
+- There is no `Backlog` lane and no `done` lane.
+- Lane meanings, limits, colors, and the Susanoo legend are in
+  [`project-board.md`](../../templates/base/docs/issues/project-board.md).
 - Create Projects lazily per repository when work starts, not for all empty
   repositories.
 
@@ -84,5 +85,5 @@ token has `project` scope.
 
 ```text
 policy  schema  templates  workflow  lint  pilot  rollout
-cleanup  migration  config  ci  parent  bug  blocked
+cleanup  migration  config  ci  parent  bug
 ```

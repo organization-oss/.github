@@ -35,7 +35,9 @@ subtree has rules that genuinely differ from its parent.
 
 The manual paper → AI → `docs/issues/*.md` capture flow and the automated
 GitHub issue/Project pump are in
-[`base/docs/issues/workflow.md`](base/docs/issues/workflow.md).
+[`base/docs/issues/workflow.md`](base/docs/issues/workflow.md). Board lanes,
+limits, colors, and the Susanoo color legend are in
+[`base/docs/issues/project-board.md`](base/docs/issues/project-board.md).
 
 ## Repository pointer
 
