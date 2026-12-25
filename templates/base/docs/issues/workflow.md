@@ -20,28 +20,34 @@ flowchart LR
 
 GitHub issue creation and Project placement are automated. `docs/issues/` is
 the unbounded backlog; the Project shows the active picture. See
-[`project-board.md`](project-board.md) for lane meanings, colors, and limits.
+[`project-board.md`](project-board.md) for the full state machine, lane
+meanings, colors, and limits.
 
 ```mermaid
 flowchart LR
     BL["Ranked docs/issues backlog"]
     PUMP["Automated mise-en-place pump"]
     TODO["Project: to do 🟣"]
-    DOING["Project: doing 🟢<br/>draft PR, max 1/repo"]
-    REVIEW["Project: review 🔴<br/>open PRs, max 3/repo"]
+    UNFIN["Project: unfinished 🟢<br/>draft PR, max 1/repo"]
+    REVIEW["Project: reviewing 🔴<br/>open PR, shared max 3/repo"]
+    FIX["Project: to fix 🟠<br/>triage, shared max 3/repo"]
     CLOSED["PR merged / issue closed"]
+    ABORT["Aborted: note + closed PR"]
     WAIT["Project: waiting 🌸<br/>reminder to check"]
-    BLOCK["Project: blocked 🔵<br/>Madara filter"]
+    FILTER["Project: filter 🔵<br/>what should not be done"]
 
     BL --> PUMP
     PUMP -->|"next highest-ranked unpublished .md"| TODO
-    TODO -->|"pick most relevant valid task"| DOING
-    DOING -->|"draft becomes ready"| REVIEW
+    FILTER -->|"filter; delete invalid tasks"| TODO
+    WAIT -->|"condition defines constraint"| FILTER
+    TODO -->|"pick most relevant valid task"| UNFIN
+    UNFIN -->|"draft PR ready"| REVIEW
+    REVIEW -->|"changes requested / CI fails"| FIX
+    FIX -->|"small patch"| REVIEW
+    FIX -->|"abort"| ABORT
+    ABORT -.->|"goal still matters: fresh task"| TODO
     REVIEW -->|"PR merged"| CLOSED
     CLOSED -->|"closing PR deletes .md"| BL
-    WAIT -->|"world changes unlock action"| TODO
-    WAIT -.->|"explains constraint"| BLOCK
-    BLOCK -.->|"filter todo; delete invalid tasks"| TODO
 ```
 
 Rules:
@@ -54,16 +60,17 @@ Rules:
   the next highest-ranked `.md` files that do not have a GitHub issue yet.
 - Match existing issues by their title prefix `[<rank>] <Title>`.
 - `parent` issues are tracking only: skip them in the pump.
-- `review 🔴` represents open, non-draft PRs: up to **3 opened PRs per
+- `unfinished 🟢` is strictly for drafting new work: at most **1 draft PR per
   repository**.
-- `doing 🟢` represents the current task and at most **1 draft PR per
-  repository**. One PR may solve more than one issue; pick only a valid,
-  relevant task.
-- `waiting 🌸` is a reminder/root condition. `blocked 🔵` is Madara's filter of
-  constraints and reminders of what cannot be done and why; check `to do 🟣`
-  candidates against it and delete invalid tasks.
+- `reviewing 🔴` and `to fix 🟠` share the hard cap of **3 open PRs per
+  repository**.
+- `to fix 🟠` is a triage gate: patch back to `reviewing 🔴`, or abort with a
+  note and close the PR. Never move a half-dead PR back to `to do 🟣`; create a
+  fresh clean task only if the goal still matters.
+- `waiting 🌸` is a reminder/root condition; `filter 🔵` holds the resulting
+  constraints and deletes invalid `to do 🟣` tasks.
 - Refill triggers: issue closed or merged, or a scheduled run.
 - Project lanes run left to right:
-  `waiting 🌸` → `review 🔴` → `doing 🟢` → `blocked 🔵` → `to do 🟣`.
+  `waiting 🌸` → `to fix 🟠` → `reviewing 🔴` → `unfinished 🟢` → `filter 🔵` → `to do 🟣`.
   There is no `Backlog` and no `done` lane.
 - Create Projects lazily per repository when work starts.
