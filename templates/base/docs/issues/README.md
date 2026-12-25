@@ -1,6 +1,8 @@
 # Local issues
 
 Store ideas and issue backups here as Markdown files. One file is one issue.
+See [`workflow.md`](workflow.md) for the manual capture flow, the automated
+GitHub issue pump, and Project lanes.
 
 ```text
 <rank>-<slug>.md
