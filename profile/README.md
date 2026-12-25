@@ -26,61 +26,27 @@ that repository's Markdown issue backups.
 flowchart TD
     BASE["base"]
     PAGES["pages"]
-    DASH["dashboards"]
-    GAMES["games"]
     BROWSER["browser"]
     LANG["languages"]
-    COMPILED["compiled"]
-    CONTRACTS["contracts"]
-    DATA["data"]
-    DOCS["documentation"]
-    INFRA["infrastructure"]
-    INTERP["interpreted"]
-    UI["ui"]
 
     BASE --> PAGES
-    PAGES --> DASH
-    PAGES --> GAMES
     BASE --> BROWSER
     BASE --> LANG
 
-    LANG --> COMPILED
-    LANG --> CONTRACTS
-    LANG --> DATA
-    LANG --> DOCS
-    LANG --> INFRA
-    LANG --> INTERP
-    LANG --> UI
-
     click BASE "https://github.com/organization-oss/.github/tree/main/templates/base"
     click PAGES "https://github.com/organization-oss/.github/tree/main/templates/pages"
-    click DASH "https://github.com/organization-oss/.github/tree/main/templates/pages/dashboards"
-    click GAMES "https://github.com/organization-oss/.github/tree/main/templates/pages/games"
     click BROWSER "https://github.com/organization-oss/.github/tree/main/templates/browser"
     click LANG "https://github.com/organization-oss/.github/tree/main/templates/languages"
-    click COMPILED "https://github.com/organization-oss/.github/tree/main/templates/languages/compiled"
-    click CONTRACTS "https://github.com/organization-oss/.github/tree/main/templates/languages/contracts"
-    click DATA "https://github.com/organization-oss/.github/tree/main/templates/languages/data"
-    click DOCS "https://github.com/organization-oss/.github/tree/main/templates/languages/documentation"
-    click INFRA "https://github.com/organization-oss/.github/tree/main/templates/languages/infrastructure"
-    click INTERP "https://github.com/organization-oss/.github/tree/main/templates/languages/interpreted"
-    click UI "https://github.com/organization-oss/.github/tree/main/templates/languages/ui"
 
     classDef base fill:#111111,stroke:#000000,color:#ffffff,stroke-width:2px
-    classDef parent fill:#334155,stroke:#0f172a,color:#ffffff
-    classDef dash fill:#fecaca,stroke:#7f1d1d,color:#450a0a
-    classDef game fill:#bbf7d0,stroke:#14532d,color:#052e16
-    classDef browser fill:#bfdbfe,stroke:#1e3a8a,color:#172554
-    classDef lang fill:#854d0e,stroke:#422006,color:#ffffff
-    classDef langLeaf fill:#fef08a,stroke:#854d0e,color:#422006
+    classDef pages fill:#dc2626,stroke:#7f1d1d,color:#ffffff
+    classDef browser fill:#16a34a,stroke:#14532d,color:#ffffff
+    classDef languages fill:#2563eb,stroke:#1e3a8a,color:#ffffff
 
     class BASE base
-    class PAGES parent
-    class DASH dash
-    class GAMES game
+    class PAGES pages
     class BROWSER browser
-    class LANG lang
-    class COMPILED,CONTRACTS,DATA,DOCS,INFRA,INTERP,UI langLeaf
+    class LANG languages
 ```
 
 ## pages
