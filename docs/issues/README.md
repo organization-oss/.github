@@ -72,11 +72,13 @@ new issues are picked up automatically.
 - `docs/issues/*.md` is the unbounded backlog; only active items go on the
   Project.
 - Lanes run left to right:
-  `waiting 🌸` → `review 🔴` → `doing 🟢` → `blocked 🔵` → `to do 🟣`.
-- `review 🔴` tracks open non-draft PRs: up to 3 opened PRs per repository.
-- `doing 🟢` tracks the current task: one draft PR per repository; one PR may
+  `waiting 🌸` → `to fix 🟠` → `reviewing 🔴` → `unfinished 🟢` → `filter 🔵` → `to do 🟣`.
+- `reviewing 🔴` and `to fix 🟠` share a hard cap of 3 open PRs per repository.
+- `unfinished 🟢` tracks the current draft PR: one per repository; one PR may
   solve more than one issue.
-- `waiting 🌸` is a reminder/root condition. `blocked 🔵` is Madara's filter:
+- `to fix 🟠` is triage: patch back to `reviewing 🔴`, or abort with a note and
+  close the PR. Never move a half-dead PR back to `to do 🟣`.
+- `waiting 🌸` is a reminder/root condition. `filter 🔵` is Madara's filter:
   reminders of what cannot be done and why; delete invalid `to do 🟣` tasks.
 - `to do 🟣` is uncapped; the pump promotes the highest-ranked unpublished
   `.md` files. `parent` issues are skipped.
