@@ -27,21 +27,21 @@ flowchart LR
     BL["Ranked docs/issues backlog"]
     PUMP["Automated mise-en-place pump"]
     TODO["Project: to do 🟣"]
-    DOING["Project: doing 🟢"]
-    REVIEW["Project: review 🔴"]
-    CLOSED["Issue closed / PR merged"]
-    WAIT["Project: waiting 🌸"]
-    BLOCK["Project: blocked 🔵"]
+    DOING["Project: doing 🟢<br/>draft PR, max 1/repo"]
+    REVIEW["Project: review 🔴<br/>open PRs, max 3/repo"]
+    CLOSED["PR merged / issue closed"]
+    WAIT["Project: waiting 🌸<br/>reminder to check"]
+    BLOCK["Project: blocked 🔵<br/>Madara filter"]
 
     BL --> PUMP
     PUMP -->|"next highest-ranked unpublished .md"| TODO
-    TODO -->|"work starts"| DOING
-    DOING -->|"open PR or ready"| REVIEW
+    TODO -->|"pick most relevant valid task"| DOING
+    DOING -->|"draft becomes ready"| REVIEW
     REVIEW -->|"PR merged"| CLOSED
     CLOSED -->|"closing PR deletes .md"| BL
-    WAIT -.->|"blocks"| BLOCK
-    WAIT -->|"external change unlocks action"| TODO
-    BLOCK -.->|"revisit when blocker clears"| TODO
+    WAIT -->|"world changes unlock action"| TODO
+    WAIT -.->|"explains constraint"| BLOCK
+    BLOCK -.->|"filter todo; delete invalid tasks"| TODO
 ```
 
 Rules:
@@ -50,12 +50,20 @@ Rules:
 - GitHub issue creation and Project card management are automated.
 - `docs/issues/` is the unbounded backlog; the Project shows only the active
   set.
-- `to do` is uncapped on organization and private boards. The pump promotes the
-  next highest-ranked `.md` files that do not have a GitHub issue yet.
+- `to do 🟣` is uncapped on organization and private boards. The pump promotes
+  the next highest-ranked `.md` files that do not have a GitHub issue yet.
 - Match existing issues by their title prefix `[<rank>] <Title>`.
 - `parent` issues are tracking only: skip them in the pump.
+- `review 🔴` represents open, non-draft PRs: up to **3 opened PRs per
+  repository**.
+- `doing 🟢` represents the current task and at most **1 draft PR per
+  repository**. One PR may solve more than one issue; pick only a valid,
+  relevant task.
+- `waiting 🌸` is a reminder/root condition. `blocked 🔵` is Madara's filter of
+  constraints and reminders of what cannot be done and why; check `to do 🟣`
+  candidates against it and delete invalid tasks.
 - Refill triggers: issue closed or merged, or a scheduled run.
 - Project lanes run left to right:
-  `blocked 🔵` → `review 🔴` → `doing 🟢` → `to do 🟣` → `waiting 🌸`.
-  There is no `Backlog` lane.
+  `waiting 🌸` → `review 🔴` → `doing 🟢` → `blocked 🔵` → `to do 🟣`.
+  There is no `Backlog` and no `done` lane.
 - Create Projects lazily per repository when work starts.
