@@ -16,7 +16,7 @@ templates/base/                    every repository
 templates/pages/dashboards/        base + dashboard rules
 templates/pages/games/             base + game rules
 templates/browser/                 base + browser rules
-templates/tools/                   base + package rules
+templates/languages/               base + package rules
 ```
 
 A repository combines:
