@@ -1,11 +1,13 @@
+# organization-oss
+
 - [templates](#templates)
+- [browser](#browser)
 - [pages](#pages)
   - [dashboards](#dashboards)
   - [games](#games)
     - [arcade](#arcade)
     - [bot](#bot)
     - [puzzle](#puzzle)
-- [browser](#browser)
 - [languages](#languages)
   - [compiled](#compiled)
   - [contracts](#contracts)
@@ -16,11 +18,6 @@
   - [ui](#ui)
 
 ## templates
-
-Shared repository templates live in this `.github` repository under
-[`templates/`](https://github.com/organization-oss/.github/tree/main/templates).
-Each repository keeps a local pointer plus its own rules; `docs/issues/` holds
-that repository's Markdown issue backups.
 
 ```mermaid
 flowchart TD
@@ -49,16 +46,20 @@ flowchart TD
     class LANG languages
 ```
 
-## pages
+## browser
 
-User-facing static GitHub Pages.
+| # | Repository | Description |
+| ---: | :--- | :--- |
+| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
+| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
+| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
+
+
+## pages
 
 ### dashboards
 
-Static dashboards for operations, personal lists, lottery history, recent news,
-daily routines, and market data.
-
-Shared data store and validation CLI:
+Shared data store and validation:
 [`dashboards-database`](https://github.com/organization-oss/dashboards-database).
 
 | # | Repository | Description |
@@ -71,9 +72,6 @@ Shared data store and validation CLI:
 | 6 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
 
 ### games
-
-Play-and-forget static browser games across arcade, bot, and puzzle. Original
-grid/text/vector visuals only — no copied art, logos, sounds, or branded names.
 
 Shared backend for saves, ratings, and leaderboards:
 [`games-api`](https://github.com/organization-oss/games-api).
@@ -128,17 +126,8 @@ them in the shortest time.
 | 12 | [`toggle-grid`](https://github.com/organization-oss/toggle-grid) | 0/1 toggle-grid puzzle with solver. |
 | 13 | [`word-search`](https://github.com/organization-oss/word-search) | Static word-list grid generator and search UI. |
 
-## browser
-
-| # | Repository | Description |
-| ---: | :--- | :--- |
-| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
-| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
-| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
 
 ## languages
-
-Language packages, shared references, and runtime helpers.
 
 ### compiled
 
