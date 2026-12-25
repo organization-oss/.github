@@ -16,6 +16,7 @@ pages, and shared references translated into modern tooling.
   - [infrastructure](#infrastructure)
   - [interpreted](#interpreted)
   - [ui](#ui)
+- [templates](#templates)
 
 ## pages
 
@@ -172,3 +173,29 @@ Shared building blocks, references, and runtime helpers.
 | ---: | :--- | :--- |
 | 1 | [`css`](https://github.com/organization-oss/css) | Design tokens, reset, layout, utilities, and components. |
 | 2 | [`html`](https://github.com/organization-oss/html) | Structural partials for static dashboards and documents. |
+
+## templates
+
+Shared repository templates live in this `.github` repository under
+[`templates/`](https://github.com/organization-oss/.github/tree/main/templates).
+Each repository keeps a local pointer plus its own rules; `docs/issues/` holds
+that repository's Markdown issue backups.
+
+```mermaid
+flowchart TD
+    BASE["templates/base<br/>AGENTS.md · docs/issues"]
+    DASH["pages/dashboards<br/>base + dashboard rules"]
+    GAMES["pages/games<br/>base + game rules"]
+    BROWSER["browser<br/>base + browser rules"]
+    TOOLS["tools/*<br/>base + package rules"]
+
+    BASE --> DASH
+    BASE --> GAMES
+    BASE --> BROWSER
+    BASE --> TOOLS
+
+    DASH --> ROUTINE["routine + local rules"]
+    GAMES --> SNAKE["snake + local rules"]
+    BROWSER --> BOOKMARKLETS["bookmarklets + local rules"]
+    TOOLS --> JSON["contracts/json + local rules"]
+```
