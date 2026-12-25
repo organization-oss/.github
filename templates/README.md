@@ -31,6 +31,12 @@ Language-category folders hold category-specific overlays; the shared language
 contract is `templates/languages/AGENTS.md`. Add another overlay only when a
 subtree has rules that genuinely differ from its parent.
 
+## Issue workflow
+
+The manual paper → AI → `docs/issues/*.md` capture flow and the automated
+GitHub issue/Project pump are in
+[`base/docs/issues/workflow.md`](base/docs/issues/workflow.md).
+
 ## Repository pointer
 
 `AGENTS.md`:
