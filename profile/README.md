@@ -1,6 +1,3 @@
-A public notebook of what I've learned and actually use: small utilities, patterns,
-pages, and shared references translated into modern languages.
-
 - [templates](#templates)
 - [pages](#pages)
   - [dashboards](#dashboards)
@@ -27,41 +24,63 @@ that repository's Markdown issue backups.
 
 ```mermaid
 flowchart TD
-    BASE["templates/base<br/>AGENTS.md · docs/issues"]
-    DASH["pages/dashboards<br/>base + dashboard rules"]
-    GAMES["pages/games<br/>base + game rules"]
-    BROWSER["browser<br/>base + browser rules"]
-    LANG["languages/*<br/>base + package rules"]
+    BASE["base"]
+    PAGES["pages"]
+    DASH["dashboards"]
+    GAMES["games"]
+    BROWSER["browser"]
+    LANG["languages"]
+    COMPILED["compiled"]
+    CONTRACTS["contracts"]
+    DATA["data"]
+    DOCS["documentation"]
+    INFRA["infrastructure"]
+    INTERP["interpreted"]
+    UI["ui"]
 
-    BASE --> DASH
-    BASE --> GAMES
+    BASE --> PAGES
+    PAGES --> DASH
+    PAGES --> GAMES
     BASE --> BROWSER
     BASE --> LANG
 
-    DASH --> ROUTINE["routine + local rules"]
-    GAMES --> SNAKE["snake + local rules"]
-    BROWSER --> BOOKMARKLETS["bookmarklets + local rules"]
-    LANG --> JSON["contracts/json + local rules"]
+    LANG --> COMPILED
+    LANG --> CONTRACTS
+    LANG --> DATA
+    LANG --> DOCS
+    LANG --> INFRA
+    LANG --> INTERP
+    LANG --> UI
+
+    click BASE "https://github.com/organization-oss/.github/tree/main/templates/base"
+    click PAGES "https://github.com/organization-oss/.github/tree/main/templates/pages"
+    click DASH "https://github.com/organization-oss/.github/tree/main/templates/pages/dashboards"
+    click GAMES "https://github.com/organization-oss/.github/tree/main/templates/pages/games"
+    click BROWSER "https://github.com/organization-oss/.github/tree/main/templates/browser"
+    click LANG "https://github.com/organization-oss/.github/tree/main/templates/languages"
+    click COMPILED "https://github.com/organization-oss/.github/tree/main/templates/languages/compiled"
+    click CONTRACTS "https://github.com/organization-oss/.github/tree/main/templates/languages/contracts"
+    click DATA "https://github.com/organization-oss/.github/tree/main/templates/languages/data"
+    click DOCS "https://github.com/organization-oss/.github/tree/main/templates/languages/documentation"
+    click INFRA "https://github.com/organization-oss/.github/tree/main/templates/languages/infrastructure"
+    click INTERP "https://github.com/organization-oss/.github/tree/main/templates/languages/interpreted"
+    click UI "https://github.com/organization-oss/.github/tree/main/templates/languages/ui"
 
     classDef base fill:#111111,stroke:#000000,color:#ffffff,stroke-width:2px
-    classDef dash fill:#7f1d1d,stroke:#450a0a,color:#ffffff
-    classDef dashLeaf fill:#fecaca,stroke:#7f1d1d,color:#450a0a
-    classDef game fill:#14532d,stroke:#052e16,color:#ffffff
-    classDef gameLeaf fill:#bbf7d0,stroke:#14532d,color:#052e16
-    classDef browser fill:#1e3a8a,stroke:#172554,color:#ffffff
-    classDef browserLeaf fill:#bfdbfe,stroke:#1e3a8a,color:#172554
+    classDef parent fill:#334155,stroke:#0f172a,color:#ffffff
+    classDef dash fill:#fecaca,stroke:#7f1d1d,color:#450a0a
+    classDef game fill:#bbf7d0,stroke:#14532d,color:#052e16
+    classDef browser fill:#bfdbfe,stroke:#1e3a8a,color:#172554
     classDef lang fill:#854d0e,stroke:#422006,color:#ffffff
     classDef langLeaf fill:#fef08a,stroke:#854d0e,color:#422006
 
     class BASE base
+    class PAGES parent
     class DASH dash
-    class ROUTINE dashLeaf
     class GAMES game
-    class SNAKE gameLeaf
     class BROWSER browser
-    class BOOKMARKLETS browserLeaf
     class LANG lang
-    class JSON langLeaf
+    class COMPILED,CONTRACTS,DATA,DOCS,INFRA,INTERP,UI langLeaf
 ```
 
 ## pages
