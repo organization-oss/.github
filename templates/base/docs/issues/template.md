@@ -1,5 +1,7 @@
 # Short imperative title
 
+Tags: tag-one, tag-two
+
 ## Summary
 
 One or two sentences on what changes.
