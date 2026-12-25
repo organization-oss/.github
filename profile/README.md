@@ -59,8 +59,7 @@ flowchart TD
 
 ### dashboards
 
-Shared data store and validation:
-[`dashboards-database`](https://github.com/organization-oss/dashboards-database).
+Each dashboard owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
