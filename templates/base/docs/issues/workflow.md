@@ -26,12 +26,12 @@ the unbounded backlog; the Project shows the active picture. See
 flowchart LR
     BL["Ranked docs/issues backlog"]
     PUMP["Automated mise-en-place pump"]
-    TODO["Project: 🟣 to do"]
-    DOING["Project: 🟢 doing"]
-    REVIEW["Project: 🔴 review"]
+    TODO["Project: to do 🟣"]
+    DOING["Project: doing 🟢"]
+    REVIEW["Project: review 🔴"]
     CLOSED["Issue closed / PR merged"]
-    WAIT["Project: 🌸 waiting"]
-    BLOCK["Project: 🔵 blocked"]
+    WAIT["Project: waiting 🌸"]
+    BLOCK["Project: blocked 🔵"]
 
     BL --> PUMP
     PUMP -->|"next highest-ranked unpublished .md"| TODO
@@ -56,6 +56,6 @@ Rules:
 - `parent` issues are tracking only: skip them in the pump.
 - Refill triggers: issue closed or merged, or a scheduled run.
 - Project lanes run left to right:
-  `🔵 blocked` → `🔴 review` → `🟢 doing` → `🟣 to do` → `🌸 waiting`.
+  `blocked 🔵` → `review 🔴` → `doing 🟢` → `to do 🟣` → `waiting 🌸`.
   There is no `Backlog` lane.
 - Create Projects lazily per repository when work starts.

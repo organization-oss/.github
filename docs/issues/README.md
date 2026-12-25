@@ -64,17 +64,19 @@ management are automated as described in the
 
 ## Project board convention
 
-No GitHub Project exists for this repository yet. It can be created once the
-token has `project` scope.
+The repository uses the private organization Project
+[`.github`](https://github.com/orgs/organization-oss/projects/1).
+Enable the built-in Auto-add to project workflow for the linked repository so
+new issues are picked up automatically.
 
 - `docs/issues/*.md` is the unbounded backlog; only active items go on the
   Project.
 - Lanes run left to right:
-  `🔵 blocked` → `🔴 review` → `🟢 doing` → `🟣 to do` → `🌸 waiting`.
-- `🔴 review` has WIP 3; `🟢 doing` has WIP 1.
-- `🟣 to do` is uncapped; the pump promotes the highest-ranked unpublished
+  `blocked 🔵` → `review 🔴` → `doing 🟢` → `to do 🟣` → `waiting 🌸`.
+- `review 🔴` has WIP 3; `doing 🟢` has WIP 1.
+- `to do 🟣` is uncapped; the pump promotes the highest-ranked unpublished
   `.md` files. `parent` issues are skipped.
-- `🔵 blocked` is a consequence of a `🌸 waiting` root condition; link it.
+- `blocked 🔵` is a consequence of a `waiting 🌸` root condition; link it.
 - There is no `Backlog` lane and no `done` lane.
 - Lane meanings, limits, colors, and the Susanoo legend are in
   [`project-board.md`](../../templates/base/docs/issues/project-board.md).
