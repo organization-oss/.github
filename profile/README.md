@@ -1,6 +1,7 @@
-A public notebook of what I've learned and actually use: small tools, patterns,
-pages, and shared references translated into modern tooling.
+A public notebook of what I've learned and actually use: small utilities, patterns,
+pages, and shared references translated into modern languages.
 
+- [templates](#templates)
 - [pages](#pages)
   - [dashboards](#dashboards)
   - [games](#games)
@@ -8,7 +9,7 @@ pages, and shared references translated into modern tooling.
     - [bot](#bot)
     - [puzzle](#puzzle)
 - [browser](#browser)
-- [tools](#tools)
+- [languages](#languages)
   - [compiled](#compiled)
   - [contracts](#contracts)
   - [data](#data)
@@ -16,7 +17,52 @@ pages, and shared references translated into modern tooling.
   - [infrastructure](#infrastructure)
   - [interpreted](#interpreted)
   - [ui](#ui)
-- [templates](#templates)
+
+## templates
+
+Shared repository templates live in this `.github` repository under
+[`templates/`](https://github.com/organization-oss/.github/tree/main/templates).
+Each repository keeps a local pointer plus its own rules; `docs/issues/` holds
+that repository's Markdown issue backups.
+
+```mermaid
+flowchart TD
+    BASE["templates/base<br/>AGENTS.md · docs/issues"]
+    DASH["pages/dashboards<br/>base + dashboard rules"]
+    GAMES["pages/games<br/>base + game rules"]
+    BROWSER["browser<br/>base + browser rules"]
+    LANG["languages/*<br/>base + package rules"]
+
+    BASE --> DASH
+    BASE --> GAMES
+    BASE --> BROWSER
+    BASE --> LANG
+
+    DASH --> ROUTINE["routine + local rules"]
+    GAMES --> SNAKE["snake + local rules"]
+    BROWSER --> BOOKMARKLETS["bookmarklets + local rules"]
+    LANG --> JSON["contracts/json + local rules"]
+
+    classDef base fill:#111111,stroke:#000000,color:#ffffff,stroke-width:2px
+    classDef dash fill:#7f1d1d,stroke:#450a0a,color:#ffffff
+    classDef dashLeaf fill:#fecaca,stroke:#7f1d1d,color:#450a0a
+    classDef game fill:#14532d,stroke:#052e16,color:#ffffff
+    classDef gameLeaf fill:#bbf7d0,stroke:#14532d,color:#052e16
+    classDef browser fill:#1e3a8a,stroke:#172554,color:#ffffff
+    classDef browserLeaf fill:#bfdbfe,stroke:#1e3a8a,color:#172554
+    classDef lang fill:#854d0e,stroke:#422006,color:#ffffff
+    classDef langLeaf fill:#fef08a,stroke:#854d0e,color:#422006
+
+    class BASE base
+    class DASH dash
+    class ROUTINE dashLeaf
+    class GAMES game
+    class SNAKE gameLeaf
+    class BROWSER browser
+    class BOOKMARKLETS browserLeaf
+    class LANG lang
+    class JSON langLeaf
+```
 
 ## pages
 
@@ -105,9 +151,9 @@ them in the shortest time.
 | 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
 | 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
 
-## tools
+## languages
 
-Shared building blocks, references, and runtime helpers.
+Language packages, shared references, and runtime helpers.
 
 ### compiled
 
@@ -173,29 +219,3 @@ Shared building blocks, references, and runtime helpers.
 | ---: | :--- | :--- |
 | 1 | [`css`](https://github.com/organization-oss/css) | Design tokens, reset, layout, utilities, and components. |
 | 2 | [`html`](https://github.com/organization-oss/html) | Structural partials for static dashboards and documents. |
-
-## templates
-
-Shared repository templates live in this `.github` repository under
-[`templates/`](https://github.com/organization-oss/.github/tree/main/templates).
-Each repository keeps a local pointer plus its own rules; `docs/issues/` holds
-that repository's Markdown issue backups.
-
-```mermaid
-flowchart TD
-    BASE["templates/base<br/>AGENTS.md · docs/issues"]
-    DASH["pages/dashboards<br/>base + dashboard rules"]
-    GAMES["pages/games<br/>base + game rules"]
-    BROWSER["browser<br/>base + browser rules"]
-    TOOLS["tools/*<br/>base + package rules"]
-
-    BASE --> DASH
-    BASE --> GAMES
-    BASE --> BROWSER
-    BASE --> TOOLS
-
-    DASH --> ROUTINE["routine + local rules"]
-    GAMES --> SNAKE["snake + local rules"]
-    BROWSER --> BOOKMARKLETS["bookmarklets + local rules"]
-    TOOLS --> JSON["contracts/json + local rules"]
-```
