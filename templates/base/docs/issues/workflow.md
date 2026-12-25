@@ -19,23 +19,29 @@ flowchart LR
 ## Automated issue management
 
 GitHub issue creation and Project placement are automated. `docs/issues/` is
-the unbounded backlog; the Project `Todo` lane is WIP-limited to `N` items.
+the unbounded backlog; the Project shows the active picture. See
+[`project-board.md`](project-board.md) for lane meanings, colors, and limits.
 
 ```mermaid
 flowchart LR
     BL["Ranked docs/issues backlog"]
     PUMP["Automated mise-en-place pump"]
-    TODO["Project: Todo lane"]
-    IP["Project: In Progress"]
-    IR["Project: In Review"]
-    DONE["Project: Done/Merged"]
+    TODO["Project: 🟣 to do"]
+    DOING["Project: 🟢 doing"]
+    REVIEW["Project: 🔴 review"]
+    CLOSED["Issue closed / PR merged"]
+    WAIT["Project: 🌸 waiting"]
+    BLOCK["Project: 🔵 blocked"]
 
     BL --> PUMP
-    PUMP -->|"slots = N - current Todo count"| TODO
-    TODO -->|"work starts"| IP
-    IP --> IR
-    IR --> DONE
-    DONE -->|"issue closed; closing PR deletes .md"| BL
+    PUMP -->|"next highest-ranked unpublished .md"| TODO
+    TODO -->|"work starts"| DOING
+    DOING -->|"open PR or ready"| REVIEW
+    REVIEW -->|"PR merged"| CLOSED
+    CLOSED -->|"closing PR deletes .md"| BL
+    WAIT -.->|"blocks"| BLOCK
+    WAIT -->|"external change unlocks action"| TODO
+    BLOCK -.->|"revisit when blocker clears"| TODO
 ```
 
 Rules:
@@ -44,16 +50,12 @@ Rules:
 - GitHub issue creation and Project card management are automated.
 - `docs/issues/` is the unbounded backlog; the Project shows only the active
   set.
-- `Todo` is capped at `N` items; the default is `N = 5`.
-- Each pump run computes `slots = max(0, N - current Todo count)` and promotes
-  the highest-ranked `.md` files that do not have a GitHub issue yet.
+- `to do` is uncapped on organization and private boards. The pump promotes the
+  next highest-ranked `.md` files that do not have a GitHub issue yet.
 - Match existing issues by their title prefix `[<rank>] <Title>`.
-- `parent` issues are tracking only: skip them when filling Todo slots and do
-  not count them toward `N`.
-- `blocked` is a GitHub label, not a Project lane.
-- Refill triggers: issue closed or merged, a card leaves Todo, or a scheduled
-  run.
+- `parent` issues are tracking only: skip them in the pump.
+- Refill triggers: issue closed or merged, or a scheduled run.
 - Project lanes run left to right:
-  `Done/Merged` → `In Review` → `In Progress` → `Todo`. There is no `Backlog`
-  lane.
+  `🔵 blocked` → `🔴 review` → `🟢 doing` → `🟣 to do` → `🌸 waiting`.
+  There is no `Backlog` lane.
 - Create Projects lazily per repository when work starts.
