@@ -72,7 +72,8 @@ new issues are picked up automatically.
 - `docs/issues/*.md` is the unbounded backlog; only active items go on the
   Project.
 - Lanes run left to right:
-  `waiting 🌸` → `reviewing 🔴` → `to fix 🟠` → `unfinished 🟢` → `filter 🔵` → `to do 🟣`.
+  `reviewing 🔴` → `to fix 🟠` → `unfinished 🟢` → `filter 🔵` → `to do 🟣` → `waiting 🌸`
+  (closest to done on the left).
 - `reviewing 🔴` and `to fix 🟠` share a hard cap of 3 open PRs per repository.
 - `unfinished 🟢` tracks the current draft PR: one per repository; one PR may
   solve more than one issue.
