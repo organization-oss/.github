@@ -63,12 +63,10 @@ Each dashboard owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 1 | [`devops`](https://github.com/organization-oss/devops) | Operations dashboard for health, workflows, PR quotas, and backups. |
-| 2 | [`lists`](https://github.com/organization-oss/lists) | Personal lists and achievements across media, games, and life. |
-| 3 | [`lottery`](https://github.com/organization-oss/lottery) | Historical lottery results and statistics. |
-| 4 | [`news`](https://github.com/organization-oss/news) | Recent news ingestor and reader. |
-| 5 | [`routine`](https://github.com/organization-oss/routine) | Routines, plans, and habit tracking. |
-| 6 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
+| 1 | [`lists`](https://github.com/organization-oss/lists) | Public curated lists: playlists, bookmarks, consumables, and routine tasks. |
+| 2 | [`lottery`](https://github.com/organization-oss/lottery) | Historical lottery results and statistics. |
+| 3 | [`news`](https://github.com/organization-oss/news) | Recent news ingestor and reader. |
+| 4 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
 
 ### games
 
