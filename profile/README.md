@@ -160,11 +160,6 @@ them in the shortest time.
 | 1 | [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
 | 2 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
 
-### documentation
-
-| # | Repository | Description |
-| ---: | :--- | :--- |
-| 1 | [`markdown`](https://github.com/organization-oss/markdown) | Markdown templates, standards, and Mermaid diagrams. |
 
 ### infrastructure
 
