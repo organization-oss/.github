@@ -1,18 +1,20 @@
 # organization-oss
 
+> **Public workspace.** This organization is for public repositories, managed locally with a fine-grained PAT and automated through GitHub Apps. Keep private work in your personal account and use Codespaces — never the organization token or the organization workstation. Public work moves fluidly with AI: apps handle branch management and PR preparation, while we define what to do, which fixes are required, and when to merge. Private work is intentionally slower, like paper and pen, to keep a human thinking filter.
+
 - [templates](#templates)
 - [browser](#browser)
-- [pages](#pages)
-  - [dashboards](#dashboards)
+- [front-end](#front-end)
+  - [tools](#tools)
   - [games](#games)
     - [arcade](#arcade)
     - [bot](#bot)
     - [puzzle](#puzzle)
+- [back-end](#back-end)
 - [languages](#languages)
   - [compiled](#compiled)
   - [contracts](#contracts)
   - [data](#data)
-  - [documentation](#documentation)
   - [infrastructure](#infrastructure)
   - [interpreted](#interpreted)
   - [ui](#ui)
@@ -55,11 +57,11 @@ flowchart TD
 | 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
 
 
-## pages
+## front-end
 
-### dashboards
+### tools
 
-Each dashboard owns its own data and schema under its repository.
+Each tool owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
@@ -70,8 +72,7 @@ Each dashboard owns its own data and schema under its repository.
 
 ### games
 
-Shared backend for saves, ratings, and leaderboards:
-[`games-api`](https://github.com/organization-oss/games-api).
+Games use the shared [`api`](https://github.com/organization-oss/api) backend for state and events.
 
 #### arcade
 
@@ -123,6 +124,20 @@ them in the shortest time.
 | 12 | [`toggle-grid`](https://github.com/organization-oss/toggle-grid) | 0/1 toggle-grid puzzle with solver. |
 | 13 | [`word-search`](https://github.com/organization-oss/word-search) | Static word-list grid generator and search UI. |
 
+
+## back-end
+
+Shared state and event backend for public tools and games. One service,
+app-owned table namespaces and payloads.
+
+| # | Repository | Description |
+| ---: | :--- | :--- |
+| 1 | [`api`](https://github.com/organization-oss/api) | Shared state and event backend API for public tools and games. |
+| 2 | [`database`](https://github.com/organization-oss/database) | Database schema and migrations for public tools and games state and events. |
+| 3 | [`cache`](https://github.com/organization-oss/cache) | Cache layer for sessions, idempotency keys, rate-limit counters, and hot state. |
+| 4 | [`user-auth`](https://github.com/organization-oss/user-auth) | User and owner identity, token issuance, and verification for public tools and games. |
+| 5 | [`rate-limiter`](https://github.com/organization-oss/rate-limiter) | Rate-limit policy and counters for public API requests. |
+| 6 | [`host-metrics`](https://github.com/organization-oss/host-metrics) | Host resource and service health metrics collection. |
 
 ## languages
 
