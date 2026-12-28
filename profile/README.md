@@ -4,6 +4,9 @@ Public repositories by a solo developer: practical language packages, contracts,
 front-end tools and games, browser utilities, and shared backend services. Built
 as reusable building blocks and shared as-is.
 
+The organization favors simplicity: one repository contract, one branch ruleset,
+and one all-in-one package that is easy to set up and hard to misconfigure.
+
 1. [back-end](#back-end)
 2. [browser](#browser)
 3. [front-end](#front-end)

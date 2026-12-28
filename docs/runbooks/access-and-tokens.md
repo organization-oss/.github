@@ -67,9 +67,22 @@ Webhooks, or billing permissions for normal use.
 GitHub Apps are the automation identity:
 
 - `agent-reactive` — issues, contents, pull requests; metadata read
-- `agent-scheduled` — issues, contents, workflows, pull requests; metadata read
+- `agent-scheduled` — issues, contents, pull requests; metadata read
 
-No PATs in Actions or repository files. Apps never approve or merge PRs.
+Both apps are installed org-wide, are not ruleset bypass actors, and never
+approve or merge PRs. No PATs in Actions or repository files.
+
+## Branch rules
+
+Every organization repository uses the same `main-protection` ruleset:
+
+- pull requests only on `main`
+- **1 required approval**
+- squash-only merge, linear history
+- force pushes and branch deletion blocked
+- no auto-merge
+- owner account (`gardusi-gustavo`) can bypass approval requirements for pull
+  requests only; no app bypass actors
 
 ## Identity separation
 
