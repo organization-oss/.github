@@ -1,6 +1,6 @@
 # organization-oss
 
-> **Public workspace.** This organization is for public repositories, managed locally with a fine-grained PAT and automated through GitHub Apps. Keep private work in your personal account and use Codespaces — never the organization token or the organization workstation. Public work moves fluidly with AI: apps handle branch management and PR preparation, while we define what to do, which fixes are required, and when to merge. Private work is intentionally slower, like paper and pen, to keep a human thinking filter.
+> This organization is for public repositories, managed locally with a fine-grained PAT and automated through GitHub Apps. Keep private work in your personal account and use Codespaces. Public work moves fluidly with AI, humans define what to do, which fixes are required, and when to merge. Private work is intentionally slower, like paper and pen, to keep a human thinking filter.
 
 1. [back-end](#back-end)
 2. [browser](#browser)
@@ -65,7 +65,7 @@ Each tool owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 1 | [`lists`](https://github.com/organization-oss/lists) | Public curated lists: playlists, bookmarks, consumables, and routine tasks. |
+| 1 | [`lists`](https://github.com/organization-oss/lists) | Playlists, bookmarks and consumables. |
 | 2 | [`lottery`](https://github.com/organization-oss/lottery) | Historical lottery results and statistics. |
 | 3 | [`news`](https://github.com/organization-oss/news) | Recent news ingestor and reader. |
 | 4 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
