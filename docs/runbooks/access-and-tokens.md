@@ -64,13 +64,13 @@ Webhooks, or billing permissions for normal use.
 
 ### Automation
 
-GitHub Apps are the automation identity:
+One GitHub App is the automation identity:
 
-- `agent-reactive` — issues, contents, pull requests; metadata read
-- `agent-scheduled` — issues, contents, pull requests; metadata read
+- `master-of-the-moon` — metadata read; contents write; issues write; pull_requests write; used for agent issue/PR work, branch/commit creation, and PR/comment ownership.
 
-Both apps are installed org-wide, are not ruleset bypass actors, and never
-approve or merge PRs. No PATs in Actions or repository files.
+The app is installed org-wide, is not a ruleset bypass actor, and never approves
+or merges PRs. PR CI and tag/release workflows use only the repository
+`GITHUB_TOKEN`. No PATs in Actions or repository files.
 
 ## Branch rules
 
