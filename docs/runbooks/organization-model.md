@@ -2,7 +2,7 @@
 
 `organization-oss` is deliberately simple. Instead of managing granular policy
 inside each repository profile, it provides one all-in-one package: a consistent
-repository contract, one standard branch ruleset, org-wide automation apps, and
+repository contract, one standard branch ruleset, one org-wide automation app, and
 central templates. The goal is a setup that is easy to reproduce and hard to
 misconfigure.
 
@@ -23,12 +23,11 @@ mixed into organization repositories or profiles.
 
 ## GitHub Apps
 
-Both apps are installed on the organization for all repositories.
+One app is installed on the organization for all repositories.
 
 | App | Permissions | Why |
 | --- | --- | --- |
-| `agent-reactive` | metadata read; contents write; issues write; pull_requests write | event-driven issue improvement, branch/commit creation, PR creation and updates |
-| `agent-scheduled` | metadata read; contents write; issues write; pull_requests write | scheduled issue improvement, branch/commit creation, PR creation and updates |
+| `master-of-the-moon` | metadata read; contents write; issues write; pull_requests write | agent issue/PR improvement, branch/commit creation, PR creation and updates |
 
 Permission rationale:
 
@@ -39,8 +38,8 @@ Permission rationale:
 - **No Workflows** — agents do not edit `.github/workflows/`.
 - **No Actions, Checks, Secrets, Administration, or organization permissions** —
   not needed for issue/PR work.
-- **No bypass actors** — apps can never bypass rules or merge.
-- Apps never approve or merge pull requests. The owner reviews and merges.
+- **No bypass actors** — the app can never bypass rules or merge.
+- The app never approves or merges pull requests. The owner reviews and merges.
 
 If an agent later needs to inspect CI results through the app token, add only
 `checks: read`; do not add write permissions.
@@ -74,13 +73,13 @@ same ruleset is applied per repository and verified with
   for repository settings, rulesets, and app/org administration.
 - **Daily organization work:** read-heavy, org-scoped fine-grained PAT or
   equivalent credential with limited writes; never personal-repo access.
-- **Automation:** `agent-reactive` and `agent-scheduled` GitHub Apps only.
+- **Automation:** the `master-of-the-moon` GitHub App only; PR CI and tag/release workflows use repository `GITHUB_TOKEN`.
 - **Private personal work:** separate account/Codespaces; never on the
   organization workstation.
 
 ## Operating rules
 
-- One repository contract, one ruleset, one set of apps: keep the package
+- One repository contract, one ruleset, one app: keep the package
   uniform instead of adding per-repository exceptions.
 - Every change goes through a pull request and squash merge.
 - Owner bypass is for emergency recovery, not routine work.
