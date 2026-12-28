@@ -71,21 +71,21 @@ new issues are picked up automatically.
 
 - `docs/issues/*.md` is the unbounded backlog; only active items go on the
   Project.
-- Lanes run left to right:
-  `reviewing 🔴` → `to fix 🟠` → `unfinished 🟢` → `filter 🔵` → `to do 🟣` → `waiting 🌸`
-  (closest to done on the left).
-- `reviewing 🔴` and `to fix 🟠` share a hard cap of 3 open PRs per repository.
-- `unfinished 🟢` tracks the current draft PR: one per repository; one PR may
-  solve more than one issue.
-- `to fix 🟠` means things got messed up and must go back: patch to
-  `reviewing 🔴`, or abort with a note and close the PR. Never move a half-dead
+- Lanes run left to right (closest to done on the left):
+  `to merge 🟠` → `to fix 🔴` → `in progress 🟢` → `active 🔵` → `milestone 🟡` → `to do 🟣` → `draft 🌸`
+- `draft 🌸` and `to do 🟣` are infinite; ideas come and go.
+- `milestone 🟡` groups related child issues into a parent/milestone page; a
+  few candidate milestones are fine. `active 🔵` holds one selected milestone
+  with a few issues and must be finished before picking the next group.
+- `in progress 🟢` holds about one draft PR per repo; `to fix 🔴` holds about
+  one trigger at a time (human or bot); `to merge 🟠` holds about one ready PR.
+- `to fix 🔴` means things got messed up and must go back: patch to
+  `to merge 🟠`, or abort with a note and close the PR. Never move a half-dead
   PR back to `to do 🟣`.
-- `waiting 🌸` is a reminder/root condition. `filter 🔵` is Madara's filter:
-  reminders of what cannot be done and why; delete invalid `to do 🟣` tasks.
 - `to do 🟣` is uncapped; the pump promotes the highest-ranked unpublished
   `.md` files. `parent` issues are skipped.
-- There is no `Backlog` lane and no `done` lane. Detailed state-machine automation is tracked in `organization-oss/yaml#16`.
-- Lane meanings, limits, colors, and the Susanoo legend are in
+- There is no `Backlog` lane and no `done` lane.
+- Lane meanings, limits, colors, and flow are in
   [`project-board.md`](../../templates/base/docs/issues/project-board.md).
 - Create Projects lazily per repository when work starts, not for all empty
   repositories.
