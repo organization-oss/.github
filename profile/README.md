@@ -1,6 +1,8 @@
 # organization-oss
 
-> This organization is for public repositories, managed locally with a fine-grained PAT and automated through GitHub Apps. Keep private work in your personal account and use Codespaces. Public work moves fluidly with AI, humans define what to do, which fixes are required, and when to merge. Private work is intentionally slower, like paper and pen, to keep a human thinking filter.
+Public repositories by a solo developer: practical language packages, contracts,
+front-end tools and games, browser utilities, and shared backend services. Built
+as reusable building blocks and shared as-is.
 
 1. [back-end](#back-end)
 2. [browser](#browser)
@@ -36,9 +38,9 @@ services.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser utilities, no install, CSP-limited. |
-| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extensions for background state and storage. |
-| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey page tweaks and chat export buttons. |
+| 1 | [`bookmarklets`](https://github.com/organization-oss/bookmarklets) | Single-click browser bookmarklets and shortcuts built around organization-oss JavaScript helpers. |
+| 2 | [`extensions`](https://github.com/organization-oss/extensions) | Minimal MV3 browser extension scaffold for background state, storage, and cross-tab helpers. |
+| 3 | [`userscripts`](https://github.com/organization-oss/userscripts) | Tampermonkey/Violentmonkey userscripts for persistent page tweaks and chat export buttons. |
 
 ## front-end
 
@@ -55,9 +57,9 @@ Small play-and-forget games, grouped by goal.
 
 | # | Repository | Goal |
 | ---: | :--- | :--- |
-| 1 | [`arcade`](https://github.com/organization-oss/arcade) | Highest score within a time limit. |
+| 1 | [`arcade`](https://github.com/organization-oss/arcade) | Quick-score arcade games: highest score within a time limit. |
 | 2 | [`bot`](https://github.com/organization-oss/bot) | Turn-based ranked matches against a local bot. |
-| 3 | [`puzzle`](https://github.com/organization-oss/puzzle) | Shortest time to find a valid solution. |
+| 3 | [`puzzle`](https://github.com/organization-oss/puzzle) | Practice and logic puzzles: shortest time to find a valid solution. |
 
 ### tools
 
@@ -65,10 +67,10 @@ Each tool owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 1 | [`lists`](https://github.com/organization-oss/lists) | Playlists, bookmarks and consumables. |
-| 2 | [`lottery`](https://github.com/organization-oss/lottery) | Historical lottery results and statistics. |
-| 3 | [`news`](https://github.com/organization-oss/news) | Recent news ingestor and reader. |
-| 4 | [`stocks`](https://github.com/organization-oss/stocks) | B3 market movements and visualizers. |
+| 1 | [`lists`](https://github.com/organization-oss/lists) | Public curated lists: playlists, bookmarks, consumables, and routine tasks. |
+| 2 | [`lottery`](https://github.com/organization-oss/lottery) | Async lottery ingestor and statistical visualizer. |
+| 3 | [`news`](https://github.com/organization-oss/news) | Async news ingestor and reader. |
+| 4 | [`stocks`](https://github.com/organization-oss/stocks) | Async B3 market ingestor and visualizer. |
 
 ## languages
 
@@ -76,57 +78,57 @@ Each tool owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 1 | [`cpp`](https://github.com/organization-oss/cpp) | C++20 package with competitive-programming algorithms and references. |
-| 2 | [`csharp`](https://github.com/organization-oss/csharp) | .NET reference library, ASP.NET example, and tests. |
-| 3 | [`golang`](https://github.com/organization-oss/golang) | Reusable Go package with an HTTP example and tests. |
-| 4 | [`java`](https://github.com/organization-oss/java) | JVM library, Spring Boot example, and Maven/Gradle builds. |
-| 5 | [`kotlin`](https://github.com/organization-oss/kotlin) | Kotlin/JVM wrappers that interoperate with the Java package. |
-| 6 | [`rust`](https://github.com/organization-oss/rust) | Rust `game-kit` contract crate with tests. |
-| 7 | [`swift`](https://github.com/organization-oss/swift) | Cross-platform SwiftPM library with XCTest coverage. |
-| 8 | [`wat`](https://github.com/organization-oss/wat) | Hand-written WebAssembly Text calculator and runtime harness. |
+| 1 | [`cpp`](https://github.com/organization-oss/cpp) | Reference C++20 package for algorithms, headers, CMake, and low-latency utilities. |
+| 2 | [`csharp`](https://github.com/organization-oss/csharp) | Reference C#/.NET package with a library, ASP.NET example, tests, and NuGet notes. |
+| 3 | [`golang`](https://github.com/organization-oss/golang) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
+| 4 | [`java`](https://github.com/organization-oss/java) | Reference Java/JVM package with Maven XML and Gradle build options. |
+| 5 | [`kotlin`](https://github.com/organization-oss/kotlin) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
+| 6 | [`rust`](https://github.com/organization-oss/rust) | Rust game-kit contract crate with tests. |
+| 7 | [`swift`](https://github.com/organization-oss/swift) | Reference Swift package with library and Apple runtime examples. |
+| 8 | [`wat`](https://github.com/organization-oss/wat) | Reference WebAssembly Text package with source and a runtime harness. |
 
 ### contracts
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 9 | [`graphql`](https://github.com/organization-oss/graphql) | GraphQL SDL contracts for pagination, datasets, and ingestion. |
-| 10 | [`json`](https://github.com/organization-oss/json) | JSON Schema contracts and governance manifests. |
-| 11 | [`protobuf`](https://github.com/organization-oss/protobuf) | Protobuf/gRPC contracts for envelopes, events, and services. |
-| 12 | [`wit`](https://github.com/organization-oss/wit) | WebAssembly Component Model calculator interfaces. |
+| 9 | [`graphql`](https://github.com/organization-oss/graphql) | Contract registry for GraphQL SDL queries, mutations, and shared types. |
+| 10 | [`json`](https://github.com/organization-oss/json) | Contract registry for JSON Schema, OpenAPI 3.1, and account governance. |
+| 11 | [`protobuf`](https://github.com/organization-oss/protobuf) | Contract registry for Protobuf envelopes, events, and gRPC services. |
+| 12 | [`wit`](https://github.com/organization-oss/wit) | Contract registry for WebAssembly Component Model interfaces and worlds. |
 
 ### data
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 13 | [`csv`](https://github.com/organization-oss/csv) | CSV dialects, quoting/encoding fixtures, and validation. |
-| 14 | [`sql`](https://github.com/organization-oss/sql) | SQLite/PostgreSQL DDL, migrations, and query patterns. |
+| 13 | [`csv`](https://github.com/organization-oss/csv) | Reference CSV package with RFC 4180 parsing, dialects, encoding, and fixtures. |
+| 14 | [`sql`](https://github.com/organization-oss/sql) | Contract registry for relational DDL, migrations, and query patterns. |
 
 
 ### infrastructure
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 15 | [`docker`](https://github.com/organization-oss/docker) | Dockerfiles, CI images, runtime installers, and build helpers. |
-| 16 | [`shell`](https://github.com/organization-oss/shell) | Cross-repository automation, git hooks, and the `sb` runner. |
-| 17 | [`terraform`](https://github.com/organization-oss/terraform) | HCL modules and examples for AWS, GCP, and Cloudflare. |
-| 18 | [`yaml`](https://github.com/organization-oss/yaml) | GitHub Actions workflows, callers, rulesets, and sync tooling. |
+| 15 | [`docker`](https://github.com/organization-oss/docker) | Reference Docker package with multi-stage build and runtime patterns. |
+| 16 | [`shell`](https://github.com/organization-oss/shell) | Reference shell package with portable automation, hooks, and agent tooling. |
+| 17 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
+| 18 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
 
 ### interpreted
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain-ESM mirror of the TypeScript helpers plus browser messaging and chat-reader utilities. |
-| 20 | [`lua`](https://github.com/organization-oss/lua) | Dependency-free Lua helpers for embedded scripting and automation. |
-| 21 | [`python`](https://github.com/organization-oss/python) | Reusable ETL helpers and retry utilities. |
+| 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
+| 20 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
+| 21 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
 | 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
-| 23 | [`typescript`](https://github.com/organization-oss/typescript) | npm utilities, DOM/text helpers, and a React example. |
+| 23 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
 
 ### ui
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 24 | [`css`](https://github.com/organization-oss/css) | Design tokens, reset, layout, utilities, and components. |
-| 25 | [`html`](https://github.com/organization-oss/html) | Structural partials for static dashboards and documents. |
+| 24 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
+| 25 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
 
 ## templates
 
