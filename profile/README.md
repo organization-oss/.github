@@ -81,7 +81,7 @@ Each tool owns its own data and schema under its repository.
 | 3 | [`golang`](https://github.com/organization-oss/golang) | Reusable Go package with an HTTP example and tests. |
 | 4 | [`java`](https://github.com/organization-oss/java) | JVM library, Spring Boot example, and Maven/Gradle builds. |
 | 5 | [`kotlin`](https://github.com/organization-oss/kotlin) | Kotlin/JVM wrappers that interoperate with the Java package. |
-| 6 | [`rust`](https://github.com/organization-oss/rust) | Rust `game-kit` contract crate with CLI example and tests. |
+| 6 | [`rust`](https://github.com/organization-oss/rust) | Rust `game-kit` contract crate with tests. |
 | 7 | [`swift`](https://github.com/organization-oss/swift) | Cross-platform SwiftPM library with XCTest coverage. |
 | 8 | [`wat`](https://github.com/organization-oss/wat) | Hand-written WebAssembly Text calculator and runtime harness. |
 
@@ -118,7 +118,7 @@ Each tool owns its own data and schema under its repository.
 | 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain-ESM mirror of the TypeScript helpers plus browser messaging and chat-reader utilities. |
 | 20 | [`lua`](https://github.com/organization-oss/lua) | Dependency-free Lua helpers for embedded scripting and automation. |
 | 21 | [`python`](https://github.com/organization-oss/python) | Reusable ETL helpers and retry utilities. |
-| 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library, CLI example, and Minitest tests. |
+| 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
 | 23 | [`typescript`](https://github.com/organization-oss/typescript) | npm utilities, DOM/text helpers, and a React example. |
 
 ### ui
