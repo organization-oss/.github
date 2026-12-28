@@ -32,14 +32,17 @@ Rules:
 - GitHub issue creation and Project card management are automated.
 - `docs/issues/` is the unbounded backlog; the Project shows only the active
   set.
-- `to do 🟣` is uncapped; new tasks must survive the `filter 🔵`/`waiting 🌸`
-  checks.
+- `draft 🌸` and `to do 🟣` are infinite; ideas come and go.
+- `milestone 🟡` and `active 🔵` are loose: a few candidate milestones are fine,
+  but keep one active milestone with a few issues and finish it before picking
+  the next group.
+- `in progress 🟢` holds about one draft PR at a time; `to fix 🔴` holds about
+  one fix trigger at a time (human or bot), and `to merge 🟠` holds about one
+  ready PR.
+- `to fix 🔴` is triage: patch back to `to merge 🟠`, or abort with a note and
+  close the PR; never move a half-dead PR back to `to do 🟣`.
 - Match existing issues by their title prefix `[<rank>] <Title>`.
 - `parent` issues are tracking only: skip them in the pump.
-- `unfinished 🟢` is at most **1 draft PR per repository**.
-- `reviewing 🔴` and `to fix 🟠` share the hard cap of **3 open PRs per
-  repository**.
-- `to fix 🟠` is triage: patch back to `reviewing 🔴`, or abort with a note and
-  close the PR; never move a half-dead PR back to `to do 🟣`.
 - Merged/closed work leaves the board; there is no `Backlog` or `done` lane.
+- Completing the active milestone usually produces a release.
 - Create Projects lazily per repository when work starts.
