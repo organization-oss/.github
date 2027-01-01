@@ -72,8 +72,7 @@ Each tool owns its own data and schema under its repository.
 | ---: | :--- | :--- |
 | 1 | [`lists`](https://github.com/organization-oss/lists) | Public curated lists: playlists, bookmarks, consumables, and routine tasks. |
 | 2 | [`lottery`](https://github.com/organization-oss/lottery) | Async lottery ingestor and statistical visualizer. |
-| 3 | [`news`](https://github.com/organization-oss/news) | Async news ingestor and reader. |
-| 4 | [`stocks`](https://github.com/organization-oss/stocks) | Async B3 market ingestor and visualizer. |
+| 3 | [`stocks`](https://github.com/organization-oss/stocks) | Async B3 market ingestor and visualizer. |
 
 ## languages
 
@@ -113,23 +112,24 @@ Each tool owns its own data and schema under its repository.
 | 14 | [`shell`](https://github.com/organization-oss/shell) | Reference shell package with portable automation, hooks, and agent tooling. |
 | 15 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
 | 16 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
+| 17 | [`toml`](https://github.com/organization-oss/toml) | Central TOML manifests for organization-oss repository composition. |
 
 ### interpreted
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 17 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
-| 18 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
-| 19 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
-| 20 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
-| 21 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
+| 18 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
+| 19 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
+| 20 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
+| 21 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
+| 22 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
 
 ### ui
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 22 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
-| 23 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
+| 23 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
+| 24 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
 
 ## templates
 
