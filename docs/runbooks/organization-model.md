@@ -8,7 +8,7 @@ misconfigure.
 
 ## Repository structure
 
-The organization contains 42 public repositories. `.github` holds the org
+The organization contains 40 public repositories. `.github` holds the org
 profile, templates, runbooks, and community health defaults. Product
 repositories are grouped by domain:
 
