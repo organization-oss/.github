@@ -82,56 +82,54 @@ Each tool owns its own data and schema under its repository.
 | # | Repository | Description |
 | ---: | :--- | :--- |
 | 1 | [`cpp`](https://github.com/organization-oss/cpp) | Reference C++20 package for algorithms, headers, CMake, and low-latency utilities. |
-| 2 | [`csharp`](https://github.com/organization-oss/csharp) | Reference C#/.NET package with a library, ASP.NET example, tests, and NuGet notes. |
-| 3 | [`golang`](https://github.com/organization-oss/golang) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
-| 4 | [`java`](https://github.com/organization-oss/java) | Reference Java/JVM package with Maven XML and Gradle build options. |
-| 5 | [`kotlin`](https://github.com/organization-oss/kotlin) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
-| 6 | [`rust`](https://github.com/organization-oss/rust) | Rust game-kit contract crate with tests. |
-| 7 | [`swift`](https://github.com/organization-oss/swift) | Reference Swift package with library and Apple runtime examples. |
-| 8 | [`wat`](https://github.com/organization-oss/wat) | Reference WebAssembly Text package with source and a runtime harness. |
+| 2 | [`golang`](https://github.com/organization-oss/golang) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
+| 3 | [`java`](https://github.com/organization-oss/java) | Reference Java/JVM package with Maven XML and Gradle build options. |
+| 4 | [`kotlin`](https://github.com/organization-oss/kotlin) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
+| 5 | [`rust`](https://github.com/organization-oss/rust) | Rust game-kit contract crate with tests. |
+| 6 | [`wat`](https://github.com/organization-oss/wat) | Reference WebAssembly Text package with source and a runtime harness. |
 
 ### contracts
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 9 | [`graphql`](https://github.com/organization-oss/graphql) | Contract registry for GraphQL SDL queries, mutations, and shared types. |
-| 10 | [`json`](https://github.com/organization-oss/json) | Contract registry for JSON Schema, OpenAPI 3.1, and account governance. |
-| 11 | [`protobuf`](https://github.com/organization-oss/protobuf) | Contract registry for Protobuf envelopes, events, and gRPC services. |
-| 12 | [`wit`](https://github.com/organization-oss/wit) | Contract registry for WebAssembly Component Model interfaces and worlds. |
+| 7 | [`graphql`](https://github.com/organization-oss/graphql) | Contract registry for GraphQL SDL queries, mutations, and shared types. |
+| 8 | [`json`](https://github.com/organization-oss/json) | Contract registry for JSON Schema, OpenAPI 3.1, and account governance. |
+| 9 | [`protobuf`](https://github.com/organization-oss/protobuf) | Contract registry for Protobuf envelopes, events, and gRPC services. |
+| 10 | [`wit`](https://github.com/organization-oss/wit) | Contract registry for WebAssembly Component Model interfaces and worlds. |
 
 ### data
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 13 | [`csv`](https://github.com/organization-oss/csv) | Reference CSV package with RFC 4180 parsing, dialects, encoding, and fixtures. |
-| 14 | [`sql`](https://github.com/organization-oss/sql) | Contract registry for relational DDL, migrations, and query patterns. |
+| 11 | [`csv`](https://github.com/organization-oss/csv) | Reference CSV package with RFC 4180 parsing, dialects, encoding, and fixtures. |
+| 12 | [`sql`](https://github.com/organization-oss/sql) | Contract registry for relational DDL, migrations, and query patterns. |
 
 
 ### infrastructure
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 15 | [`docker`](https://github.com/organization-oss/docker) | Reference Docker package with multi-stage build and runtime patterns. |
-| 16 | [`shell`](https://github.com/organization-oss/shell) | Reference shell package with portable automation, hooks, and agent tooling. |
-| 17 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
-| 18 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
+| 13 | [`docker`](https://github.com/organization-oss/docker) | Reference Docker package with multi-stage build and runtime patterns. |
+| 14 | [`shell`](https://github.com/organization-oss/shell) | Reference shell package with portable automation, hooks, and agent tooling. |
+| 15 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
+| 16 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
 
 ### interpreted
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
-| 20 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
-| 21 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
-| 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
-| 23 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
+| 17 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
+| 18 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
+| 19 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
+| 20 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
+| 21 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
 
 ### ui
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 24 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
-| 25 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
+| 22 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
+| 23 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
 
 ## templates
 
