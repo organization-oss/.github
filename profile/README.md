@@ -81,7 +81,7 @@ Each tool owns its own data and schema under its repository.
 | # | Repository | Description |
 | ---: | :--- | :--- |
 | 1 | [`cpp`](https://github.com/organization-oss/cpp) | Reference C++20 package for algorithms, headers, CMake, and low-latency utilities. |
-| 2 | [`golang`](https://github.com/organization-oss/golang) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
+| 2 | [`go`](https://github.com/organization-oss/go) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
 | 3 | [`java`](https://github.com/organization-oss/java) | Reference Java/JVM package with Maven XML and Gradle build options. |
 | 4 | [`kotlin`](https://github.com/organization-oss/kotlin) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
 | 5 | [`rust`](https://github.com/organization-oss/rust) | Rust game-kit contract crate with tests. |
