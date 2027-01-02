@@ -19,7 +19,6 @@ and one all-in-one package that is easy to set up and hard to misconfigure.
    4. [infrastructure](#infrastructure)
    5. [interpreted](#interpreted)
    6. [ui](#ui)
-5. [templates](#templates)
 
 ## back-end
 
@@ -83,8 +82,8 @@ Each tool owns its own data and schema under its repository.
 | 1 | [`cpp`](https://github.com/organization-oss/cpp) | Reference C++20 package for algorithms, headers, CMake, and low-latency utilities. |
 | 2 | [`go`](https://github.com/organization-oss/go) | Reference Go package with concurrent patterns, tests, and an HTTP example. |
 | 3 | [`java`](https://github.com/organization-oss/java) | Reference Java/JVM package with Maven XML and Gradle build options. |
-| 4 | [`kotlin`](https://github.com/organization-oss/kotlin) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
-| 5 | [`rust`](https://github.com/organization-oss/rust) | Rust game-kit contract crate with tests. |
+| 4 | [`kt`](https://github.com/organization-oss/kt) | Reference Kotlin/JVM package that reuses Java code and adds JVM interop. |
+| 5 | [`rs`](https://github.com/organization-oss/rs) | Rust game-kit contract crate with tests. |
 | 6 | [`wat`](https://github.com/organization-oss/wat) | Reference WebAssembly Text package with source and a runtime harness. |
 
 ### contracts
@@ -93,7 +92,7 @@ Each tool owns its own data and schema under its repository.
 | ---: | :--- | :--- |
 | 7 | [`graphql`](https://github.com/organization-oss/graphql) | Contract registry for GraphQL SDL queries, mutations, and shared types. |
 | 8 | [`json`](https://github.com/organization-oss/json) | Contract registry for JSON Schema, OpenAPI 3.1, and account governance. |
-| 9 | [`protobuf`](https://github.com/organization-oss/protobuf) | Contract registry for Protobuf envelopes, events, and gRPC services. |
+| 9 | [`proto`](https://github.com/organization-oss/proto) | Contract registry for Protobuf envelopes, events, and gRPC services. |
 | 10 | [`wit`](https://github.com/organization-oss/wit) | Contract registry for WebAssembly Component Model interfaces and worlds. |
 
 ### data
@@ -108,26 +107,28 @@ Each tool owns its own data and schema under its repository.
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 13 | [`docker`](https://github.com/organization-oss/docker) | Reference Docker package with multi-stage build and runtime patterns. |
-| 14 | [`shell`](https://github.com/organization-oss/shell) | Reference shell package with portable automation, hooks, and agent tooling. |
-| 15 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
+| 13 | [`dockerfile`](https://github.com/organization-oss/dockerfile) | Reference Docker package with multi-stage build and runtime patterns. |
+| 14 | [`sh`](https://github.com/organization-oss/sh) | Reference shell package with portable automation, hooks, and agent tooling. |
+| 15 | [`tf`](https://github.com/organization-oss/tf) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
 | 16 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
 | 17 | [`toml`](https://github.com/organization-oss/toml) | Central TOML manifests for organization-oss repository composition. |
-| 18 | [`config`](https://github.com/organization-oss/config) | Central storage for build and configuration files with no owning repository. |
+| 18 | [`orphanage`](https://github.com/organization-oss/orphanage) | Orphanage for build/configuration files with no owning validator repository. |
+| 19 | [`xml`](https://github.com/organization-oss/xml) | Reference XML package with xmllint validation. |
+| 20 | [`mod`](https://github.com/organization-oss/mod) | Go module files (.mod and joined .sum) with parse validation. |
 
 ### interpreted
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
-| 20 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
-| 21 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
-| 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
-| 23 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
+| 21 | [`js`](https://github.com/organization-oss/js) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
+| 22 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
+| 23 | [`py`](https://github.com/organization-oss/py) | Reference Python package with ETL pipelines, utilities, and tests. |
+| 24 | [`rb`](https://github.com/organization-oss/rb) | Ruby gem library with Minitest tests. |
+| 25 | [`ts`](https://github.com/organization-oss/ts) | Reference TypeScript package with npm utilities and DOM helpers. |
 
 ### ui
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 24 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
-| 25 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
+| 26 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
+| 27 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
