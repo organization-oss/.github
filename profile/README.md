@@ -113,56 +113,21 @@ Each tool owns its own data and schema under its repository.
 | 15 | [`terraform`](https://github.com/organization-oss/terraform) | Reference Terraform package with modules, HCL, and Kubernetes examples. |
 | 16 | [`yaml`](https://github.com/organization-oss/yaml) | Reference YAML package with reusable Actions workflows, callers, and sync tooling. |
 | 17 | [`toml`](https://github.com/organization-oss/toml) | Central TOML manifests for organization-oss repository composition. |
+| 18 | [`config`](https://github.com/organization-oss/config) | Central storage for build and configuration files with no owning repository. |
 
 ### interpreted
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 18 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
-| 19 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
-| 20 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
-| 21 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
-| 22 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
+| 19 | [`javascript`](https://github.com/organization-oss/javascript) | Plain ESM mirror of the TypeScript helpers plus browser messaging and chat reader utilities. |
+| 20 | [`lua`](https://github.com/organization-oss/lua) | Reference Lua package with dependency-free helpers for embedded automation. |
+| 21 | [`python`](https://github.com/organization-oss/python) | Reference Python package with ETL pipelines, utilities, and tests. |
+| 22 | [`ruby`](https://github.com/organization-oss/ruby) | Ruby gem library with Minitest tests. |
+| 23 | [`typescript`](https://github.com/organization-oss/typescript) | Reference TypeScript package with npm utilities and DOM helpers. |
 
 ### ui
 
 | # | Repository | Description |
 | ---: | :--- | :--- |
-| 23 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
-| 24 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
-
-## templates
-
-Shared repository contracts and workflow templates.
-
-```mermaid
-flowchart TD
-    BASE["base"]
-    FRONT["front-end"]
-    BACK["back-end"]
-    BROWSER["browser"]
-    LANG["languages"]
-
-    BASE --> FRONT
-    BASE --> BACK
-    BASE --> BROWSER
-    BASE --> LANG
-
-    click BASE "https://github.com/organization-oss/.github/tree/main/templates/base"
-    click FRONT "https://github.com/organization-oss/.github/tree/main/templates/front-end"
-    click BACK "https://github.com/organization-oss/.github/tree/main/templates/back-end"
-    click BROWSER "https://github.com/organization-oss/.github/tree/main/templates/browser"
-    click LANG "https://github.com/organization-oss/.github/tree/main/templates/languages"
-
-    classDef base fill:#111111,stroke:#000000,color:#ffffff,stroke-width:2px
-    classDef front fill:#dc2626,stroke:#7f1d1d,color:#ffffff
-    classDef back fill:#16a34a,stroke:#14532d,color:#ffffff
-    classDef browser fill:#2563eb,stroke:#1e3a8a,color:#ffffff
-    classDef languages fill:#ca8a04,stroke:#713f12,color:#ffffff
-
-    class BASE base
-    class FRONT front
-    class BACK back
-    class BROWSER browser
-    class LANG languages
-```
+| 24 | [`css`](https://github.com/organization-oss/css) | Reference CSS package with tokens, reset, layout, utilities, and components. |
+| 25 | [`html`](https://github.com/organization-oss/html) | Reference HTML package with structural partials for dashboards and documents. |
