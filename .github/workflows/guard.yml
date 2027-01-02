@@ -1,0 +1,5 @@
+name: guard
+on: [pull_request]
+jobs:
+  guard:
+    uses: organization-oss/.github/.github/workflows/structure-guard.yml@v1
