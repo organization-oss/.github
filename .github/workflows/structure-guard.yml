@@ -1,0 +1,19 @@
+name: structure-guard
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    env:
+      RULES_URL: "https://raw.githubusercontent.com/organization-oss/toml/eda7839b513da877b8b04486fd7569d433ac1e73/src/repositories/tools/repo-rules.toml"
+      GUARD_URL: "https://raw.githubusercontent.com/organization-oss/py/6207ebdbfaf8e1504c74cbd4eeab570275ee87d1/src/repositories/tools/guard.py"
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL "$RULES_URL" -o /tmp/repo-rules.toml
+      - run: curl -fsSL "$GUARD_URL" -o /tmp/guard.py
+      - run: python3 /tmp/guard.py --repo "${{ github.event.repository.name }}" --rules /tmp/repo-rules.toml --repo-root .
